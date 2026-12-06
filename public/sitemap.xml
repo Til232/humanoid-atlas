@@ -9,6 +9,7 @@
 
   <!-- Competitions -->
   <url><loc>https://www.humanoids.fyi/competitions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.humanoids.fyi/news</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.humanoids.fyi/competitions/whrg-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.humanoids.fyi/competitions/whrg-2025</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.humanoids.fyi/competitions/robocup-hsl-2026</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

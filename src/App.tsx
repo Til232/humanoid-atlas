@@ -14,17 +14,19 @@ import { liveCategories, categoryBySlug, SHOP_GROUP_LABELS } from './data/shopCa
 import SampleExplorer from './components/SampleExplorer';
 import Arena from './components/Arena';
 import Competitions, { CompetitionRecord } from './components/Competitions';
+import News from './components/News';
 import './App.css';
 
 // Start fetching the skeleton model immediately on module load
 preloadPLY('/models/skeleton.ply');
 
-type TabGroup = 'overview' | 'industry' | 'compete' | 'shop' | 'arena' | 'hardware' | 'software' | 'hri' | 'cli' | 'api';
+type TabGroup = 'overview' | 'industry' | 'compete' | 'news' | 'shop' | 'arena' | 'hardware' | 'software' | 'hri' | 'cli' | 'api';
 
 const TAB_GROUPS: { id: TabGroup; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'industry', label: 'Industry' },
   { id: 'compete', label: 'Competitions' },
+  { id: 'news', label: 'News' },
   { id: 'shop' as TabGroup, label: 'Shop' },
   { id: 'arena', label: 'Arena' },
   { id: 'hardware', label: 'Hardware' },
@@ -49,6 +51,7 @@ const TABS: { id: string; label: string; group: TabGroup; hidden?: boolean }[] =
   { id: 'factories', label: 'Factories', group: 'industry' },
   // Compete — one tab, so the group pill is the navigation
   { id: 'competitions', label: 'Competitions', group: 'compete' },
+  { id: 'news', label: 'News', group: 'news' },
   // Shop tabs are generated from the component catalog (see liveCategories()).
   // Arena
   { id: 'arena_oems', label: 'Atlas Arena', group: 'arena' },
@@ -101,6 +104,7 @@ const TAB_TO_PATH: Record<string, string> = {
   geopolitics: '/industry/geopolitics',
   timeline: '/industry/buildout',
   competitions: '/competitions',
+  news: '/news',
   arena_oems: '/arena/humanoids',
   arena_suppliers: '/arena/suppliers',
   arena_vla: '/arena/vla',
@@ -155,6 +159,7 @@ const TAB_META: Record<string, { title: string; description: string }> = {
   network: { title: 'Humanoid Robot Supply Chain Network Graph | Humanoid Atlas', description: 'Interactive network visualization of all humanoid robot OEM-supplier relationships. Explore the full supply chain graph.' },
   timeline: { title: 'Humanoid Robot Industry Buildout Timeline | Humanoid Atlas', description: 'Timeline of humanoid robot development milestones, production ramp-ups, and industry buildout.' },
   competitions: { title: 'Humanoid Robot Competitions | Humanoid Atlas', description: 'Results from humanoid robot competitions, including the World Humanoid Robot Games, Beijing humanoid half marathons, and RoboCup. Every result links to its source.' },
+  news: { title: 'Humanoid Robot News | Humanoid Atlas', description: 'Short summaries of humanoid robot news, competition coverage, products, and research, each linking to the original publisher.' },
   // Shop meta is generated dynamically per component category (see tabMeta below).
   arena_oems: { title: 'Atlas Arena - Vote on the Best Humanoid | Atlas Arena', description: 'Head-to-head humanoid matchups. Vote on best specs, best value, most production-ready, and best design. Community-driven Elo rankings across 38 OEMs.' },
   arena_suppliers: { title: 'Supplier Arena - Vote on the Best Robotics Supplier | Atlas Arena', description: 'Head-to-head supplier matchups by component category. Compare motors, reducers, batteries, compute and more. Community-driven Elo rankings.' },
@@ -1157,6 +1162,7 @@ export default function App() {
   const activeTab = useMemo(() => {
     if (/^\/shop(\/|$)/.test(location.pathname)) return 'shop';
     if (/^\/competitions(\/|$)/.test(location.pathname)) return 'competitions';
+    if (location.pathname === '/news' || location.pathname === '/news/') return 'news';
     return PATH_TO_TAB[location.pathname] || 'skeleton';
   }, [location.pathname]);
 
@@ -1224,11 +1230,11 @@ export default function App() {
     [likes],
   );
 
-  // Sync companyId to URL query param. Competition pages keep their path
-  // so backing out of a company returns to that page.
+  // Sync companyId to URL query param. Competition and news pages keep
+  // their path so backing out of a company returns to that page.
   useEffect(() => {
     if (!companyId) return;
-    const keepPath = location.pathname.startsWith('/competitions');
+    const keepPath = location.pathname.startsWith('/competitions') || location.pathname.startsWith('/news');
     const currentPath = keepPath
       ? location.pathname.replace(/\/$/, '')
       : (TAB_TO_PATH[activeTab] || '/');
@@ -1624,7 +1630,7 @@ export default function App() {
     setCompanyId(null);
     // Return to the originating tab (e.g. All OEMs) and drop the stale
     // ?company= query param so a refresh/share of that URL doesn't reopen the detail.
-    const returnPath = location.pathname.startsWith('/competitions')
+    const returnPath = location.pathname.startsWith('/competitions') || location.pathname.startsWith('/news')
       ? location.pathname.replace(/\/$/, '')
       : (TAB_TO_PATH[activeTab] || '/');
     navigate(returnPath, { replace: true });
@@ -2349,6 +2355,8 @@ export default function App() {
             ? `Source ${shopCategory.label} for humanoid robotics programs. Atlas brokers supplier introductions and pricing.`
             : 'NDAA-conscious humanoid components sourced through Atlas supplier partnerships.',
         }
+      : activeTab === 'news'
+        ? TAB_META.news
       : activeTab === 'competitions'
         ? competitionEvent
           ? {
@@ -2362,7 +2370,7 @@ export default function App() {
               }
             : TAB_META.competitions
       : TAB_META[activeTab] || TAB_META.skeleton;
-  const canonicalPath = activeTab === 'shop' || activeTab === 'competitions'
+  const canonicalPath = activeTab === 'shop' || activeTab === 'competitions' || activeTab === 'news'
     ? location.pathname
     : TAB_TO_PATH[activeTab] || '/';
 
@@ -2566,10 +2574,11 @@ export default function App() {
       </nav>
       )}
 
-      <main className={activeTabGroup === 'shop' ? 'component-view' : activeTabGroup === 'cli' ? 'component-view' : activeTabGroup === 'api' ? 'component-view' : activeTabGroup === 'arena' ? 'component-view' : activeTab === 'competitions' ? 'geo-view' : activeTab === 'skeleton' ? 'skeleton-view' : activeTab === 'network' ? 'skeleton-view' : activeTab === 'timeline' ? 'geo-view' : activeTab === 'geopolitics' ? 'geo-view' : activeTab === 'funding' ? 'geo-view' : activeTab === 'factories' ? 'geo-view' : 'component-view'}>
+      <main className={activeTabGroup === 'shop' ? 'component-view' : activeTabGroup === 'cli' ? 'component-view' : activeTabGroup === 'api' ? 'component-view' : activeTabGroup === 'arena' ? 'component-view' : activeTab === 'competitions' || activeTab === 'news' ? 'geo-view' : activeTab === 'skeleton' ? 'skeleton-view' : activeTab === 'network' ? 'skeleton-view' : activeTab === 'timeline' ? 'geo-view' : activeTab === 'geopolitics' ? 'geo-view' : activeTab === 'funding' ? 'geo-view' : activeTab === 'factories' ? 'geo-view' : 'component-view'}>
         {activeTab === 'competitions' && (
           <Competitions eventId={competitionEventId} disciplineId={competitionDisciplineId} />
         )}
+        {activeTab === 'news' && <News />}
         {/* Skeleton tab */}
         {activeTab === 'skeleton' && (
           <div className={`skeleton-interactive${skeletonRegion && skeletonSidebarOpen && !isMobile ? ' skeleton-interactive--sidebar-open' : ''}`}>

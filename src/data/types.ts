@@ -539,7 +539,7 @@ export interface CompetitionEvent {
   results: CompetitionResult[];
 }
 
-// ── News (data only; no news UI yet) ────────────────────────
+// ── News ────────────────────────────────────────────────────
 
 export type NewsCategory = 'news' | 'competition' | 'product' | 'research';
 
