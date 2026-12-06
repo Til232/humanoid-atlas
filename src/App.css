@@ -226,6 +226,7 @@ body {
   gap: 6px;
   flex-shrink: 0;
   white-space: nowrap;
+  text-decoration: none;
 }
 
 .component-btn:hover {
@@ -599,6 +600,7 @@ body {
   font-family: inherit;
   text-align: left;
   color: var(--text);
+  text-decoration: none;
   transition: all 0.15s;
   padding: 0;
 }
@@ -632,12 +634,16 @@ body {
   gap: 8px;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
 }
 
 .oem-image-card__name {
   flex: 1;
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
+  color: var(--text);
 }
 
 .oem-image-card__country {
@@ -645,6 +651,7 @@ body {
   font-size: 9px;
   color: var(--text-dim);
   letter-spacing: 0.5px;
+  text-decoration: none;
 }
 
 /* Heart like button (inline in info bar) */
@@ -1671,6 +1678,7 @@ body {
   border-radius: 3px;
   padding: 4px 10px;
   cursor: pointer;
+  text-decoration: none;
   transition: all 0.15s;
 }
 
@@ -1725,6 +1733,7 @@ body {
   font-family: inherit;
   font-size: 12px;
   text-align: left;
+  text-decoration: none;
   transition: all 0.15s;
   color: var(--text);
 }
@@ -4578,6 +4587,7 @@ body {
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  text-decoration: none;
 }
 
 .funding-investor-card__meta {
@@ -4601,6 +4611,7 @@ body {
   font-size: 11px;
   font-family: 'Share Tech Mono', monospace;
   color: var(--text);
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }

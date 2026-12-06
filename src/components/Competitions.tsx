@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { companies, competitions } from '../data';
 import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, SourceRef } from '../data';
 import { formatDateRange, formatResultMark } from '../data/competitions/format';
-import './Competitions.css';
 
 const MEDAL_LABEL: Record<CompetitionMedal, string> = {
   gold: 'Gold',
@@ -18,15 +17,19 @@ const AUTONOMY_LABEL = {
   unknown: 'Unknown',
 } as const;
 
+function paragraphs(text: string): string[] {
+  return text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+}
+
 function SourceLinks({ sources }: { sources: SourceRef[] }) {
   return (
-    <div className="comp-sources">
+    <span className="hpjm-detail__docs">
       {sources.map((source, index) => (
         <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer">
           {source.label}
         </a>
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -36,20 +39,25 @@ function RobotName({ result }: { result: CompetitionResult }) {
     : undefined;
   if (linked && result.robotId) {
     return (
-      <Link className="comp-robot-link" to={`/oems?company=${result.robotId}`}>
-        {result.robotName}
-      </Link>
+      <span className="hpjm-detail__docs">
+        <Link to={`/oems?company=${result.robotId}`}>{result.robotName}</Link>
+      </span>
     );
   }
   return (
-    <span className="comp-robot" title={result.unlistedRobot ? 'Not in the atlas' : undefined}>
+    <span className="cap-matrix__text" title={result.unlistedRobot ? 'Not in the atlas' : undefined}>
       {result.robotName}
     </span>
   );
 }
 
-function MarkCell({ result }: { result: CompetitionResult }) {
-  return <span className="comp-mark">{formatResultMark(result)}</span>;
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="metric-row">
+      <span className="metric-label">{label}</span>
+      <span className="metric-value">{value}</span>
+    </div>
+  );
 }
 
 function ResultsTable({
@@ -66,68 +74,74 @@ function ResultsTable({
   const showEvent = rows.some((row) => row.event);
   const showDiscipline = rows.some((row) => row.disciplineName);
   return (
-    <div className="comp-table-wrap">
-      <table className="comp-table">
+    <div className="cap-matrix cap-matrix--standards">
+      <table className="cap-matrix__table">
         <thead>
           <tr>
-            {showEvent && <th scope="col">Event</th>}
-            {showDiscipline && <th scope="col">Discipline</th>}
-            <th scope="col">Rank</th>
-            <th scope="col">Medal</th>
-            <th scope="col">Mark</th>
-            <th scope="col">Robot</th>
-            <th scope="col">Team</th>
-            <th scope="col">Autonomy</th>
-            <th scope="col">Sources</th>
+            {showEvent && <th className="cap-matrix__tool-header">Event</th>}
+            {showDiscipline && <th className="cap-matrix__cap-header"><span>Discipline</span></th>}
+            <th className={showEvent ? 'cap-matrix__cap-header' : 'cap-matrix__tool-header'}>
+              {showEvent ? <span>Rank</span> : 'Rank'}
+            </th>
+            <th className="cap-matrix__cap-header"><span>Medal</span></th>
+            <th className="cap-matrix__cap-header"><span>Mark</span></th>
+            <th className="cap-matrix__cap-header"><span>Robot</span></th>
+            <th className="cap-matrix__cap-header"><span>Team</span></th>
+            <th className="cap-matrix__cap-header"><span>Autonomy</span></th>
+            <th className="cap-matrix__cap-header"><span>Sources</span></th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => {
             const { result } = row;
             return (
-              <tr key={row.key}>
+              <tr key={row.key} className="cap-matrix__row">
                 {showEvent && row.event && (
-                  <td>
-                    {row.onOpenEvent ? (
-                      <a
-                        className="comp-event-link"
-                        href={`/competitions/${row.event.id}`}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          row.onOpenEvent?.(row.event!.id);
-                        }}
-                      >
-                        {row.event.name}
-                      </a>
-                    ) : (
-                      <Link className="comp-event-link" to={`/competitions/${row.event.id}`}>
-                        {row.event.name}
-                      </Link>
-                    )}
+                  <td className="cap-matrix__tool-name">
+                    <span className="hpjm-detail__docs">
+                      {row.onOpenEvent ? (
+                        <a
+                          href={`/competitions/${row.event.id}`}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            row.onOpenEvent?.(row.event!.id);
+                          }}
+                        >
+                          {row.event.name}
+                        </a>
+                      ) : (
+                        <Link to={`/competitions/${row.event.id}`}>{row.event.name}</Link>
+                      )}
+                    </span>
                   </td>
                 )}
-                {showDiscipline && <td>{row.disciplineName}</td>}
-                <td className="comp-num">{result.rank == null ? '—' : result.rank}</td>
-                <td>
-                  {result.medal ? (
-                    <span className={`comp-medal comp-medal--${result.medal}`}>{MEDAL_LABEL[result.medal]}</span>
-                  ) : (
-                    '—'
-                  )}
+                {showDiscipline && (
+                  <td className="cap-matrix__cell"><span className="cap-matrix__text">{row.disciplineName}</span></td>
+                )}
+                <td className={showEvent ? 'cap-matrix__cell' : 'cap-matrix__tool-name'}>
+                  <span className="cap-matrix__text">{result.rank == null ? '--' : result.rank}</span>
                 </td>
-                <td><MarkCell result={result} /></td>
-                <td>
+                <td className="cap-matrix__cell">
+                  <span className="cap-matrix__text">{result.medal ? MEDAL_LABEL[result.medal] : '--'}</span>
+                </td>
+                <td className="cap-matrix__cell">
+                  <span className="cap-matrix__text">{formatResultMark(result)}</span>
+                </td>
+                <td className="cap-matrix__cell">
                   <RobotName result={result} />
-                  {result.notes && (
-                    <details className="comp-notes">
-                      <summary>Notes</summary>
-                      <p>{result.notes}</p>
-                    </details>
-                  )}
+                  {paragraphs(result.notes || '').map((line, index) => (
+                    <span key={index} className="cap-matrix__text">{line}</span>
+                  ))}
                 </td>
-                <td>{result.teamName || '—'}</td>
-                <td>{result.autonomy ? AUTONOMY_LABEL[result.autonomy] : '—'}</td>
-                <td><SourceLinks sources={result.sources} /></td>
+                <td className="cap-matrix__cell">
+                  <span className="cap-matrix__text">{result.teamName || '--'}</span>
+                </td>
+                <td className="cap-matrix__cell">
+                  <span className="cap-matrix__text">{result.autonomy ? AUTONOMY_LABEL[result.autonomy] : '--'}</span>
+                </td>
+                <td className="cap-matrix__cell">
+                  <SourceLinks sources={result.sources} />
+                </td>
               </tr>
             );
           })}
@@ -144,72 +158,68 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
   }, [disciplineId, event.id]);
 
   const place = [event.location.venue, event.location.city, event.location.country].filter(Boolean).join(' · ');
+  const noteLines = paragraphs(event.notes || '');
 
   return (
-    <div className="geo-content comp-detail">
-      <Link className="comp-back" to="/competitions">All competitions</Link>
-      <p className="comp-kicker">{event.seriesName} · {event.year}</p>
-      <h2 className="comp-title">{event.name}</h2>
-      <ul className="comp-meta">
-        <li>{formatDateRange(event.startDate, event.endDate)}</li>
-        <li>{place}</li>
-        {event.edition && <li>Edition {event.edition}</li>}
-        {event.timezone && <li>{event.timezone}</li>}
-        {event.teamCount != null && <li>{event.teamCount} teams</li>}
-        {event.countryCount != null && <li>{event.countryCount} countries</li>}
-        <li>{event.disciplines.length} disciplines · {event.results.length} results</li>
-      </ul>
-      {event.officialDisciplineCount != null && event.officialDisciplineCount !== event.disciplines.length && (
-        <p className="comp-caveat">
-          This dataset includes {event.disciplines.length} of {event.officialDisciplineCount} official disciplines.
-        </p>
-      )}
-      {event.organizers.length > 0 && (
-        <p className="comp-organizers"><span>Organizers</span> {event.organizers.join('; ')}</p>
-      )}
-      {event.url && (
-        <p className="comp-official">
-          <a href={event.url} target="_blank" rel="noopener noreferrer">Official site</a>
-        </p>
-      )}
-      <div className="comp-event-sources">
-        <h3 className="section-title">Sources</h3>
-        <SourceLinks sources={event.sources} />
-      </div>
-      {event.notes && (
-        <details className="comp-event-notes">
-          <summary>Event notes</summary>
-          <p>{event.notes}</p>
-        </details>
-      )}
+    <>
+      <nav className="component-nav">
+        <Link className="component-btn" to="/competitions">All competitions</Link>
+      </nav>
+      <div className="oems-view">
+        <div className="bom-section">
+          <h3 className="section-title">{event.name}</h3>
+          <h4 className="cut-subtitle">{event.seriesName} · {event.year}</h4>
+          {noteLines.map((line, index) => (
+            <p key={index} className="bom-note">{line}</p>
+          ))}
+          <div className="metrics">
+            <Metric label="Dates" value={formatDateRange(event.startDate, event.endDate)} />
+            <Metric label="Venue" value={place} />
+            {event.edition && <Metric label="Edition" value={event.edition} />}
+            {event.timezone && <Metric label="Timezone" value={event.timezone} />}
+            {event.organizers.length > 0 && <Metric label="Organizers" value={event.organizers.join('; ')} />}
+            {event.teamCount != null && <Metric label="Teams" value={String(event.teamCount)} />}
+            {event.countryCount != null && <Metric label="Countries" value={String(event.countryCount)} />}
+            <Metric label="Disciplines" value={String(event.disciplines.length)} />
+            <Metric label="Results" value={String(event.results.length)} />
+          </div>
+          {event.officialDisciplineCount != null && event.officialDisciplineCount !== event.disciplines.length && (
+            <p className="bom-note">
+              This dataset includes {event.disciplines.length} of {event.officialDisciplineCount} official disciplines.
+            </p>
+          )}
+          <div className="hpjm-detail__docs">
+            {event.url && (
+              <a href={event.url} target="_blank" rel="noopener noreferrer">Official site</a>
+            )}
+            {event.sources.map((source, index) => (
+              <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.label}
+              </a>
+            ))}
+          </div>
+        </div>
 
-      {event.disciplines.map((discipline) => {
-        const rows = event.results.filter((result) => result.disciplineId === discipline.id);
-        return (
-          <section
-            key={discipline.id}
-            id={`discipline-${discipline.id}`}
-            className={`comp-discipline${disciplineId === discipline.id ? ' comp-discipline--focus' : ''}`}
-          >
-            <header className="comp-discipline__head">
-              <h3 className="comp-discipline__name">{discipline.name}</h3>
-              <span className="comp-discipline__cat">{discipline.category}</span>
-            </header>
-            {discipline.scoringNotes && (
-              <details className="comp-scoring">
-                <summary>Scoring notes</summary>
-                <p>{discipline.scoringNotes}</p>
-              </details>
-            )}
-            {rows.length > 0 ? (
-              <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
-            ) : (
-              <p className="comp-empty">No results recorded for this discipline.</p>
-            )}
-          </section>
-        );
-      })}
-    </div>
+        {event.disciplines.map((discipline) => {
+          const rows = event.results.filter((result) => result.disciplineId === discipline.id);
+          const focused = disciplineId === discipline.id;
+          return (
+            <div key={discipline.id} id={`discipline-${discipline.id}`} className="bom-section">
+              <h3 className={`section-title${focused ? ' cap-matrix__row--focused' : ''}`}>{discipline.name}</h3>
+              <h4 className="cut-subtitle">{discipline.category}</h4>
+              {paragraphs(discipline.scoringNotes || '').map((line, index) => (
+                <p key={index} className="bom-note">{line}</p>
+              ))}
+              {rows.length > 0 ? (
+                <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
+              ) : (
+                <p className="bom-note">No results recorded for this discipline.</p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
@@ -223,6 +233,7 @@ function EventList() {
     .sort((a, b) => a.name.localeCompare(b.name));
   const years = [...new Set(competitions.map((event) => event.year))].sort((a, b) => b - a);
   const countries = [...new Set(competitions.map((event) => event.location.country))].sort();
+  const resultCount = competitions.reduce((sum, event) => sum + event.results.length, 0);
 
   const filtered = competitions.filter((event) => {
     if (series !== 'all' && event.seriesId !== series) return false;
@@ -231,84 +242,81 @@ function EventList() {
     return true;
   });
 
+  const filtersActive = series !== 'all' || year !== 'all' || country !== 'all';
+
   return (
-    <div className="geo-content">
-      <section className="geo-section">
-        <h3 className="section-title">Competitions</h3>
-        <p className="comp-lede">
-          {competitions.length} events, {competitions.reduce((sum, event) => sum + event.results.length, 0)} results. Times are stored in seconds and formatted here. Every result keeps its source links.
-        </p>
-        <div className="comp-filters">
-          <div className="comp-filter-row">
-            <span className="comp-filter-label">Series</span>
-            <button type="button" className={`country-pill ${series === 'all' ? 'country-pill--active' : ''}`} onClick={() => setSeries('all')}>All</button>
-            {seriesOptions.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={`country-pill ${series === option.id ? 'country-pill--active' : ''}`}
-                onClick={() => setSeries(series === option.id ? 'all' : option.id)}
-              >
-                {option.name}
-              </button>
-            ))}
-          </div>
-          <div className="comp-filter-row">
-            <span className="comp-filter-label">Year</span>
-            <button type="button" className={`country-pill ${year === 'all' ? 'country-pill--active' : ''}`} onClick={() => setYear('all')}>All</button>
-            {years.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className={`country-pill ${year === value ? 'country-pill--active' : ''}`}
-                onClick={() => setYear(year === value ? 'all' : value)}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
-          <div className="comp-filter-row">
-            <span className="comp-filter-label">Country</span>
-            <button type="button" className={`country-pill ${country === 'all' ? 'country-pill--active' : ''}`} onClick={() => setCountry('all')}>All</button>
-            {countries.map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={`country-pill ${country === code ? 'country-pill--active' : ''}`}
-                onClick={() => setCountry(country === code ? 'all' : code)}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-        </div>
+    <>
+      <nav className="component-nav">
+        <span className="component-btn component-btn--back">Series</span>
+        <button type="button" className={`component-btn ${series === 'all' ? 'component-btn--active' : ''}`} onClick={() => setSeries('all')}>All</button>
+        {seriesOptions.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            className={`component-btn ${series === option.id ? 'component-btn--active' : ''}`}
+            onClick={() => setSeries(series === option.id ? 'all' : option.id)}
+          >
+            {option.name}
+          </button>
+        ))}
+      </nav>
+      <nav className="component-nav">
+        <span className="component-btn component-btn--back">Year</span>
+        <button type="button" className={`component-btn ${year === 'all' ? 'component-btn--active' : ''}`} onClick={() => setYear('all')}>All</button>
+        {years.map((value) => (
+          <button
+            key={value}
+            type="button"
+            className={`component-btn ${year === value ? 'component-btn--active' : ''}`}
+            onClick={() => setYear(year === value ? 'all' : value)}
+          >
+            {value}
+          </button>
+        ))}
+        <span className="component-btn component-btn--back">Country</span>
+        <button type="button" className={`component-btn ${country === 'all' ? 'component-btn--active' : ''}`} onClick={() => setCountry('all')}>All</button>
+        {countries.map((code) => (
+          <button
+            key={code}
+            type="button"
+            className={`component-btn ${country === code ? 'component-btn--active' : ''}`}
+            onClick={() => setCountry(country === code ? 'all' : code)}
+          >
+            {code}
+          </button>
+        ))}
+        {filtersActive && (
+          <button type="button" className="component-btn" onClick={() => { setSeries('all'); setYear('all'); setCountry('all'); }}>
+            Clear
+          </button>
+        )}
+      </nav>
+      <div className="oems-view">
+        <h4 className="cut-subtitle">
+          {competitions.length} events · {resultCount} results · times in seconds · every result keeps its source links
+        </h4>
         {filtered.length === 0 ? (
-          <div className="comp-empty-block">
-            <p className="comp-empty">No events match these filters.</p>
-            <button
-              type="button"
-              className="country-pill"
-              onClick={() => { setSeries('all'); setYear('all'); setCountry('all'); }}
-            >
-              Clear filters
-            </button>
-          </div>
+          <p className="bom-note">No events match these filters.</p>
         ) : (
-          <div className="comp-list">
+          <div className="oem-image-grid">
             {filtered.map((event) => (
-              <Link key={event.id} className="comp-card" to={`/competitions/${event.id}`}>
-                <span className="comp-card__name">{event.name}</span>
-                <span className="comp-card__count">{event.results.length} results</span>
-                <span className="comp-card__meta">
-                  {event.seriesName} · {formatDateRange(event.startDate, event.endDate)} · {event.location.city}, {event.location.country}
-                </span>
-                <span className="comp-card__meta">{event.disciplines.length} disciplines</span>
+              <Link key={event.id} className="oem-image-card" to={`/competitions/${event.id}`}>
+                <div className="oem-image-card__info">
+                  <span className="oem-image-card__name">{event.name}</span>
+                  <span className="oem-image-card__country">{event.location.country}</span>
+                </div>
+                <div className="oem-image-card__info">
+                  <span className="oem-image-card__name">
+                    {event.seriesName} · {formatDateRange(event.startDate, event.endDate)}
+                  </span>
+                  <span className="oem-image-card__country">{event.results.length} results</span>
+                </div>
               </Link>
             ))}
           </div>
         )}
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -323,11 +331,15 @@ export default function Competitions({
   const event = competitions.find((item) => item.id === eventId);
   if (!event) {
     return (
-      <div className="geo-content">
-        <h3 className="section-title">Competition not found</h3>
-        <p className="comp-empty">No event with id “{eventId}”.</p>
-        <Link className="comp-back" to="/competitions">All competitions</Link>
-      </div>
+      <>
+        <nav className="component-nav">
+          <Link className="component-btn" to="/competitions">All competitions</Link>
+        </nav>
+        <div className="oems-view">
+          <h3 className="section-title">Competition not found</h3>
+          <p className="bom-note">No event with id “{eventId}”.</p>
+        </div>
+      </>
     );
   }
   return <EventDetail event={event} disciplineId={disciplineId} />;
