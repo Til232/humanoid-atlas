@@ -7,6 +7,15 @@
   <url><loc>https://www.humanoids.fyi/network</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.humanoids.fyi/buildout</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
+  <!-- Competitions -->
+  <url><loc>https://www.humanoids.fyi/competitions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/whrg-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/whrg-2025</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/robocup-hsl-2026</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/robocup-humanoid-2025</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/beijing-humanoid-half-marathon-2026</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.humanoids.fyi/competitions/beijing-humanoid-half-marathon-2025</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
   <!-- Hardware -->
   <url><loc>https://www.humanoids.fyi/hardware/sensors</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.humanoids.fyi/hardware/compute</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
