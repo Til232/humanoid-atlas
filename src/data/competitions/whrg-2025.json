@@ -1,0 +1,408 @@
+{
+  "id": "whrg-2025",
+  "name": "1st World Humanoid Robot Games",
+  "seriesId": "whrg",
+  "seriesName": "World Humanoid Robot Games",
+  "year": 2025,
+  "startDate": "2025-08-15",
+  "endDate": "2025-08-17",
+  "location": {
+    "city": "Beijing",
+    "country": "CN",
+    "venue": "National Speed Skating Oval (Ice Ribbon)"
+  },
+  "organizers": [
+    "World Humanoid Robot Games Organizing Committee"
+  ],
+  "sources": [
+    {
+      "label": "Official site",
+      "url": "https://www.whrgoc.com/"
+    },
+    {
+      "label": "Beijing Youth Daily via Beijing Science Commission, 18 Aug 2025",
+      "url": "https://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202508/t20250818_4175274.html"
+    },
+    {
+      "label": "CCTV via 京报网, 20 Aug 2025",
+      "url": "https://news.bjd.com.cn/2025/08/20/11277838.shtml"
+    },
+    {
+      "label": "X-Humanoid recap, 17 Aug 2025",
+      "url": "https://www.x-humanoid.com/news-view-237.html"
+    },
+    {
+      "label": "Unitree recap via IT Home, 19 Aug 2025",
+      "url": "https://www.ithome.com/0/876/504.htm"
+    },
+    {
+      "label": "SCMP, 18 Aug 2025",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3322251/chinas-unitree-x-humanoid-top-medal-total-worlds-first-humanoid-robot-games"
+    },
+    {
+      "label": "Gizmodo, 18 Aug 2025",
+      "url": "https://gizmodo.com/the-biggest-winners-of-chinas-world-humanoid-robot-games-2000644284"
+    }
+  ],
+  "disciplines": [
+    {
+      "id": "athletics-100m",
+      "name": "100 metres",
+      "category": "track",
+      "unit": "s",
+      "scoringNotes": "Chinese name: 田径-100米决赛.\nNo official results PDF for 2025 was found on the current whrgoc.com announcements list.\nBeijing Youth Daily (republished by the Beijing Science Commission) names 天工 first in 21.50 s, 灵翌科技 second and 高羿科技 third. It says four finalists: Tiangong and Tianxiao fully autonomous, two teleoperated; Tianxiao fell and recorded no result; official times used an autonomy conversion.\nCCTV (via 京报网) states the rule: teleoperated time × 1.0, fully autonomous time × 0.8.\nX-Humanoid's own post confirms 具身天工Ultra won in 21.50 s.\nCONFLICT / unresolved: some English ledgers quote Science and Technology Daily as Unitree H1 22.08 s (2nd) and another H1 24.53 s (3rd). That may be robot-model language for the Lingyi/Gaoyi teams, but this is not verified here. Second and third are recorded from the Beijing Youth Daily team/company names; the H1 times are kept only as an unresolved note, not as fact."
+    },
+    {
+      "id": "athletics-400m",
+      "name": "400 metres",
+      "category": "track",
+      "unit": "s",
+      "scoringNotes": "Chinese name: 田径-400米.\nUnitree, via IT Home, lists an official-style time of 1:28.03 and a 'undiscounted stopwatch' time of 1:23.03. Both are recorded; do not treat them as interchangeable.\nX-Humanoid says Tiangong Ultra took 2nd, 3rd and 4th in the 400 m (three of the top four). Individual times for those places were not given.\nCCTV/京报网: Unitree H1 won the 400 m in 1:28 (first-day gold, with the 1,500 m)."
+    },
+    {
+      "id": "athletics-1500m",
+      "name": "1,500 metres",
+      "category": "track",
+      "unit": "s",
+      "scoringNotes": "Chinese name: 田径-1500米."
+    },
+    {
+      "id": "athletics-4x100",
+      "name": "4 × 100 metres relay",
+      "category": "track",
+      "unit": "s",
+      "scoringNotes": "Chinese name: 4×100米接力."
+    },
+    {
+      "id": "athletics-100m-obstacle",
+      "name": "100 m obstacle race",
+      "category": "track",
+      "unit": "s",
+      "scoringNotes": "Chinese name: 100米障碍赛.\nEnglish name is 'obstacle race' (100米障碍赛), not sprint hurdles. Robots complete a course of obstacles (gravel, uneven ground, steps, slalom, spiral stairs)."
+    },
+    {
+      "id": "football-5v5",
+      "name": "Five-a-side football",
+      "category": "football",
+      "scoringNotes": "Chinese name: 足球5V5."
+    }
+  ],
+  "results": [
+    {
+      "id": "whrg-2025-athletics-100m-1",
+      "disciplineId": "athletics-100m",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "Tiangong Ultra",
+      "sources": [
+        {
+          "label": "Company plus press",
+          "url": "https://www.x-humanoid.com/news-view-237.html"
+        }
+      ],
+      "value": 21.5,
+      "unit": "s",
+      "valueKind": "time",
+      "oemName": "Beijing Humanoid Robot Innovation Center (X-Humanoid / Tiangong)",
+      "oemKey": "tiangong",
+      "unlistedRobot": true,
+      "teamName": "天工队",
+      "notes": "Organization: 北京人形机器人创新中心有限公司.\nOfficial/reported time after autonomy conversion, per Beijing press and X-Humanoid.\nAlso reported by Beijing Youth Daily / kw.beijing.gov.cn and 京报网/CCTV.\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot."
+    },
+    {
+      "id": "whrg-2025-athletics-100m-2",
+      "disciplineId": "athletics-100m",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "robotName": "灵翌科技",
+      "sources": [
+        {
+          "label": "Press report",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202508/t20250818_4175274.html"
+        }
+      ],
+      "oemName": "灵翌科技",
+      "oemKey": "lingyi",
+      "unlistedRobot": true,
+      "teamName": "灵翌科技",
+      "notes": "Organization: 灵翌科技.\nTime not given in the Beijing Youth Daily account.\nRobot model not named in this source.\nConfidence: medium (press)."
+    },
+    {
+      "id": "whrg-2025-athletics-100m-3",
+      "disciplineId": "athletics-100m",
+      "rank": 3,
+      "medal": "bronze",
+      "status": "finished",
+      "robotName": "高羿科技",
+      "sources": [
+        {
+          "label": "Press report",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202508/t20250818_4175274.html"
+        }
+      ],
+      "oemName": "高羿科技",
+      "oemKey": "gaoyi",
+      "unlistedRobot": true,
+      "teamName": "高羿科技",
+      "notes": "Organization: 高羿科技.\nTime not given in the Beijing Youth Daily account.\n上海高羿科技 is not in the Atlas OEM list.\nConfidence: medium (press)."
+    },
+    {
+      "id": "whrg-2025-athletics-400m-1",
+      "disciplineId": "athletics-400m",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "Unitree H1",
+      "sources": [
+        {
+          "label": "Company via press",
+          "url": "https://www.ithome.com/0/876/504.htm"
+        },
+        {
+          "label": "IT Home, 17 Aug 2025 (Unitree recap)",
+          "url": "https://www.ithome.com/0/875/944.htm"
+        },
+        {
+          "label": "Baoshan District (English), 20 Aug 2025",
+          "url": "https://www.shbsq.gov.cn/shbs/en/newscenter/20250826/416201.html"
+        }
+      ],
+      "value": 88.03,
+      "unit": "s",
+      "valueKind": "time",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "unlistedRobot": true,
+      "teamName": "上海高羿科技 / Shanghai Gaoyi Technology",
+      "notes": "Official result is 1:28.03 (88.03 s). IT Home reports this as the scored time and 1:23.03 as the undiscounted stopwatch time (无折扣真实秒表计时); the two must not be swapped. Baoshan District and IT Home name Shanghai Gaoyi Technology (Unitree wholly-owned subsidiary) as the winning team, on a Unitree H1.\nOrganization: 宇树科技.\nUnitree/IT Home also cite a raw stopwatch time of 1:23.03.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id.\nManufacturer appears in the Atlas, but not this exact model; no robotId set (atlas snapshot had unitree)."
+    },
+    {
+      "id": "whrg-2025-athletics-400m-2",
+      "disciplineId": "athletics-400m",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "robotName": "Tiangong Ultra",
+      "sources": [
+        {
+          "label": "Company",
+          "url": "https://www.x-humanoid.com/news-view-237.html"
+        }
+      ],
+      "oemName": "Beijing Humanoid Robot Innovation Center (X-Humanoid / Tiangong)",
+      "oemKey": "tiangong",
+      "unlistedRobot": true,
+      "teamName": "X-Humanoid / 北京人形",
+      "notes": "Organization: 北京人形机器人创新中心有限公司.\nPlace claimed in the company's own recap; time not published there.\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot.\nConfidence: medium (company)."
+    },
+    {
+      "id": "whrg-2025-athletics-1500m-1",
+      "disciplineId": "athletics-1500m",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "Unitree H1",
+      "sources": [
+        {
+          "label": "Company via press",
+          "url": "https://www.ithome.com/0/876/504.htm"
+        }
+      ],
+      "value": 394.4,
+      "unit": "s",
+      "valueKind": "time",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "unlistedRobot": true,
+      "teamName": "宇树科技",
+      "notes": "Organization: 宇树科技.\nCCTV/京报网 also reports this as the first gold, in 6:34. english.beijing.gov.cn later cites 6:34.40 as the previous Games winning time.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id.\nManufacturer appears in the Atlas, but not this exact model; no robotId set (atlas snapshot had unitree)."
+    },
+    {
+      "id": "whrg-2025-athletics-1500m-2",
+      "disciplineId": "athletics-1500m",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "robotName": "Tiangong Ultra",
+      "sources": [
+        {
+          "label": "Company",
+          "url": "https://www.x-humanoid.com/news-view-237.html"
+        }
+      ],
+      "oemName": "Beijing Humanoid Robot Innovation Center (X-Humanoid / Tiangong)",
+      "oemKey": "tiangong",
+      "unlistedRobot": true,
+      "teamName": "X-Humanoid / 北京人形",
+      "notes": "Organization: 北京人形机器人创新中心有限公司.\nA frequently cited silver time of 6:55 appears in secondary English ledgers; it was not re-checked in a primary 2025 official PDF (none found).\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot.\nConfidence: medium (company)."
+    },
+    {
+      "id": "whrg-2025-athletics-4x100-1",
+      "disciplineId": "athletics-4x100",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "Unitree H1",
+      "sources": [
+        {
+          "label": "Company via press",
+          "url": "https://www.ithome.com/0/876/504.htm"
+        }
+      ],
+      "value": 108.78,
+      "unit": "s",
+      "valueKind": "time",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "unlistedRobot": true,
+      "teamName": "宇树科技",
+      "notes": "Organization: 宇树科技.\nUnitree/IT Home describe this as a raw stopwatch time (真实秒表计时).\nRobot model for the relay is not explicitly restated in the IT Home list beyond Unitree's medal recap; CCTV confirms Unitree won the relay.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id.\nManufacturer appears in the Atlas, but not this exact model; no robotId set (atlas snapshot had unitree)."
+    },
+    {
+      "id": "whrg-2025-athletics-4x100-2",
+      "disciplineId": "athletics-4x100",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "robotName": "Tiangong Ultra",
+      "sources": [
+        {
+          "label": "Company",
+          "url": "https://www.x-humanoid.com/news-view-237.html"
+        }
+      ],
+      "oemName": "Beijing Humanoid Robot Innovation Center (X-Humanoid / Tiangong)",
+      "oemKey": "tiangong",
+      "unlistedRobot": true,
+      "teamName": "X-Humanoid / 北京人形",
+      "notes": "Organization: 北京人形机器人创新中心有限公司.\nCompany recap: four Tiangong Ultra robots, silver. Time not given.\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot.\nConfidence: medium (company)."
+    },
+    {
+      "id": "whrg-2025-athletics-100m-obstacle-1",
+      "disciplineId": "athletics-100m-obstacle",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "Unitree G1",
+      "sources": [
+        {
+          "label": "IT Home, 17 Aug 2025",
+          "url": "https://www.ithome.com/0/875/944.htm"
+        },
+        {
+          "label": "Baoshan District (English), 20 Aug 2025",
+          "url": "https://www.shbsq.gov.cn/shbs/en/newscenter/20250826/416201.html"
+        },
+        {
+          "label": "新京报, 16 Aug 2025",
+          "url": "https://www.bjnews.com.cn/detail/1755336345129698.html"
+        }
+      ],
+      "value": 33.71,
+      "unit": "s",
+      "valueKind": "time",
+      "robotId": "unitree",
+      "oemId": "unitree",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "unlistedRobot": false,
+      "teamName": "上海高羿科技 / Shanghai Gaoyi Technology",
+      "notes": "Organization: 上海高羿科技有限公司, a wholly-owned Unitree subsidiary.\nIT Home (citing Unitree) and the Baoshan District government name a Unitree G1 as the winner in 33.71 s. This is a different model from Unitree's H1 golds in the 400 m, 1,500 m and 4×100 m. SCMP (18 Aug 2025) bundled four track golds as H1 including '100-metre hurdles'; that wording is treated as a likely mix-up with 100米障碍赛 and is not used to override the G1 attribution.\n北京新闻 / 新京报 (16 Aug 2025) also states that the three podium teams in this event all used the Unitree G1."
+    },
+    {
+      "id": "whrg-2025-football-5v5-1",
+      "disciplineId": "football-5v5",
+      "rank": 1,
+      "medal": "gold",
+      "status": "finished",
+      "robotName": "清华火神队 / Tsinghua Hephaestus",
+      "sources": [
+        {
+          "label": "Press report",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202508/t20250818_4175274.html"
+        }
+      ],
+      "oemName": "Booster Robotics",
+      "oemKey": "booster",
+      "unlistedRobot": true,
+      "teamName": "清华火神队 / Tsinghua Hephaestus",
+      "notes": "Organization: Tsinghua University.\nReported result: 1-0.\nBeijing Youth Daily: first half Tsinghua scored after HTWK 'helped' an own goal; second half 0-0. Robot model T1 is reported in some Chinese coverage of the same tournament but is not in this particular Beijing Youth Daily text — treated as unverified here unless separately sourced.\nUnverified model attribution: Booster T1.\nv0.1 mapped atlasOemId 'booster' as present, but the exact model was not named or was unverified, so robotId was omitted.",
+      "displayMark": "1-0"
+    },
+    {
+      "id": "whrg-2025-football-5v5-2",
+      "disciplineId": "football-5v5",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "robotName": "HTWK Robots + Nao Devils",
+      "sources": [
+        {
+          "label": "Press report",
+          "url": "https://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202508/t20250818_4175274.html"
+        }
+      ],
+      "unlistedRobot": true,
+      "teamName": "HTWK Robots + Nao Devils",
+      "notes": "Organization: Germany (as reported).\nReported result: 0-1.",
+      "displayMark": "0-1"
+    },
+    {
+      "id": "whrg-2025-athletics-100m-obstacle-2",
+      "disciplineId": "athletics-100m-obstacle",
+      "rank": 2,
+      "medal": "silver",
+      "status": "finished",
+      "value": 38.46,
+      "unit": "s",
+      "valueKind": "time",
+      "robotId": "unitree",
+      "robotName": "Unitree G1",
+      "oemId": "unitree",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "teamName": "灵翌科技",
+      "unlistedRobot": false,
+      "notes": "Organization: 北京灵翌科技有限公司.\nTime and place from 新京报 (16 Aug 2025). The same report says all three podium teams used the Unitree G1.",
+      "sources": [
+        {
+          "label": "新京报, 16 Aug 2025",
+          "url": "https://www.bjnews.com.cn/detail/1755336345129698.html"
+        }
+      ]
+    },
+    {
+      "id": "whrg-2025-athletics-100m-obstacle-3",
+      "disciplineId": "athletics-100m-obstacle",
+      "rank": 3,
+      "medal": "bronze",
+      "status": "finished",
+      "value": 62.75,
+      "unit": "s",
+      "valueKind": "time",
+      "robotId": "unitree",
+      "robotName": "Unitree G1",
+      "oemId": "unitree",
+      "oemName": "Unitree",
+      "oemKey": "unitree",
+      "teamName": "宇树科技",
+      "unlistedRobot": false,
+      "notes": "Organization: 杭州宇树科技股份有限公司.\nTime and place from 新京报 (16 Aug 2025). The same report says all three podium teams used the Unitree G1.",
+      "sources": [
+        {
+          "label": "新京报, 16 Aug 2025",
+          "url": "https://www.bjnews.com.cn/detail/1755336345129698.html"
+        }
+      ]
+    }
+  ],
+  "edition": "1",
+  "timezone": "Asia/Shanghai",
+  "url": "https://www.whrgoc.com/",
+  "teamCount": 280,
+  "countryCount": 16,
+  "officialDisciplineCount": 26,
+  "notes": "Chinese name: 首届世界人形机器人运动会.\nOpening is sometimes given as 14 Aug 2025 (ceremony) with competition 15–17 Aug. 280 teams, 16 countries, 26 events, 487 matches (committee-adjacent press).\nNo 2025 official results PDFs were found in the current whrgoc.com announcements archive (which is dominated by 2026).\nSCMP/Gizmodo: Unitree 11 medals including 4 golds; X-Humanoid 10 medals including 2 golds (100 m and materials handling). Those totals are recorded as press figures, not as a full official medal table.\nX-Humanoid also claims 2 gold, 6 silver, 2 bronze for the centre, including scenario work with 天轶 2.0. Individual scenario results are not all listed here.\nAutonomy scoring: CCTV reports official time = raw × 0.8 if fully autonomous, × 1.0 if teleoperated, for 100/400/1500/4x100/100 m hurdles.\nOpen gaps: No official 2025 PDF results pack found. Most of the 26 event podiums (dance, many scenario events, kickboxing, gymnastics, 3v3 football, etc.) are not in this file. 100 m silver/bronze times and robot models are unresolved (team names vs possible Unitree H1 times). 400 m / 1500 m / 4×100 silver and bronze times incomplete.\nPress medal-table figures (not an official table): Unitree: 4 gold / 11 total (press figure, https://www.scmp.com/tech/tech-trends/article/3322251/chinas-unitree-x-humanoid-top-medal-total-worlds-first-humanoid-robot-games); X-Humanoid / Beijing Humanoid Robot Innovation Center: 2 gold / 10 total (press figure, https://www.scmp.com/tech/tech-trends/article/3322251/chinas-unitree-x-humanoid-top-medal-total-worlds-first-humanoid-robot-games).\nThe 100 m flat-race silver/bronze source conflict (Beijing Youth Daily: 灵翌科技 / 高羿科技, vs English ledgers citing Unitree H1 times 22.08 s / 24.53 s) remains open and is not merged.\nCompany spelling is standardised to 高羿 (Shanghai Gaoyi Technology / 上海高羿科技), not 高弈."
+}

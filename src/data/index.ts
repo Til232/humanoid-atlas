@@ -12,4 +12,6 @@ export { companyProduction, factoryDirectory, manufacturingPartners } from './fa
 export { simPlatforms } from './simPlatforms';
 export { safetyStandards, oemSafetyProfiles } from './safety';
 export { scenarios } from './scenarios';
-export type { Company, SupplyRelationship, ComponentCategory, RobotSpecs, EntityType, Country, VLAModel, RewardModel, RewardModelType, WorldModel, WorldModelType, VizTool, VizToolType, HeadDesign, FaceDisplayType, FundingStatus, CompanyFunding, InvestorProfile, FactoryStatus, Factory, CompanyProduction, ManufacturingPartner, SimPlatformType, SimPlatform, SafetyComplianceLevel, SafetyStandard, OemSafetyProfile, RewardModelScores, RewardComparison, Scenario, ScenarioCategory } from './types';
+export { competitions, competitionRecordForRobot } from './competitions';
+export type { CompetitionAppearance } from './competitions';
+export type { Company, SupplyRelationship, ComponentCategory, RobotSpecs, EntityType, Country, VLAModel, RewardModel, RewardModelType, WorldModel, WorldModelType, VizTool, VizToolType, HeadDesign, FaceDisplayType, FundingStatus, CompanyFunding, InvestorProfile, FactoryStatus, Factory, CompanyProduction, ManufacturingPartner, SimPlatformType, SimPlatform, SafetyComplianceLevel, SafetyStandard, OemSafetyProfile, RewardModelScores, RewardComparison, Scenario, ScenarioCategory, SourceRef, CompetitionMedal, ResultStatus, AutonomyMode, DisciplineCategory, ResultValueKind, CompetitionLocation, Discipline, CompetitionResult, CompetitionEvent } from './types';
