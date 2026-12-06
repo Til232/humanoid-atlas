@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { companies, competitions } from '../data';
-import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, SourceRef } from '../data';
+import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, DisciplineCategory, SourceRef } from '../data';
 import { formatDateRange, formatResultMark } from '../data/competitions/format';
 
 const MEDAL_LABEL: Record<CompetitionMedal, string> = {
@@ -16,6 +16,18 @@ const AUTONOMY_LABEL = {
   mixed: 'Mixed',
   unknown: 'Unknown',
 } as const;
+
+const CATEGORY_ORDER: DisciplineCategory[] = ['track', 'field', 'combat', 'football', 'performance', 'scenario', 'other'];
+
+const CATEGORY_LABEL: Record<DisciplineCategory, string> = {
+  track: 'Track',
+  field: 'Field',
+  combat: 'Combat',
+  football: 'Football',
+  performance: 'Performance',
+  scenario: 'Scenario',
+  other: 'Other',
+};
 
 function paragraphs(text: string): string[] {
   return text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
@@ -152,10 +164,15 @@ function ResultsTable({
 }
 
 function EventDetail({ event, disciplineId }: { event: CompetitionEvent; disciplineId: string | null }) {
+  const categories = CATEGORY_ORDER.filter((category) => event.disciplines.some((discipline) => discipline.category === category));
+  const focusCategory = event.disciplines.find((discipline) => discipline.id === disciplineId)?.category ?? 'all';
+  const [category, setCategory] = useState<DisciplineCategory | 'all'>(focusCategory);
+  const visible = event.disciplines.filter((discipline) => category === 'all' || discipline.category === category);
+
   useEffect(() => {
     if (!disciplineId) return;
     document.getElementById(`discipline-${disciplineId}`)?.scrollIntoView({ block: 'start' });
-  }, [disciplineId, event.id]);
+  }, [disciplineId, event.id, category]);
 
   const place = [event.location.venue, event.location.city, event.location.country].filter(Boolean).join(' · ');
   const noteLines = paragraphs(event.notes || '');
@@ -165,6 +182,22 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
       <nav className="component-nav">
         <Link className="component-btn" to="/competitions">All competitions</Link>
       </nav>
+      {categories.length > 1 && (
+        <nav className="component-nav">
+          <span className="component-btn component-btn--back">Category</span>
+          <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => setCategory('all')}>All</button>
+          {categories.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className={`component-btn ${category === item ? 'component-btn--active' : ''}`}
+              onClick={() => setCategory(item)}
+            >
+              {CATEGORY_LABEL[item]}
+            </button>
+          ))}
+        </nav>
+      )}
       <div className="oems-view">
         <div className="bom-section">
           <h3 className="section-title">{event.name}</h3>
@@ -200,7 +233,7 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
           </div>
         </div>
 
-        {event.disciplines.map((discipline) => {
+        {visible.map((discipline) => {
           const rows = event.results.filter((result) => result.disciplineId === discipline.id);
           const focused = disciplineId === discipline.id;
           return (
@@ -342,7 +375,7 @@ export default function Competitions({
       </>
     );
   }
-  return <EventDetail event={event} disciplineId={disciplineId} />;
+  return <EventDetail key={`${event.id}:${disciplineId ?? ''}`} event={event} disciplineId={disciplineId} />;
 }
 
 export function CompetitionRecord({
