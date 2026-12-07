@@ -209,6 +209,31 @@ body {
   display: none;
 }
 
+.component-nav--scroll {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.component-nav--scroll:active {
+  cursor: grabbing;
+}
+
+.flag {
+  display: inline-block;
+  width: 1.5em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.12em;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+}
+
 .component-btn {
   font-family: 'Share Tech Mono', monospace;
   font-size: 11px;
@@ -695,6 +720,7 @@ body {
 /* ========== COMPONENT VIEW ========== */
 .component-view {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
   padding: 0;
 }

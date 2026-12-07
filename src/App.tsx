@@ -1172,7 +1172,12 @@ export default function App() {
   const [companyId, setCompanyId] = useState<string | null>(urlCompany);
   // Follow ?company= when the URL changes. Setting state during render
   // avoids a second effect pass.
-  if (urlCompany && urlCompany !== companyId) {
+  const onCompetitionsOrNews = location.pathname.startsWith('/competitions') || location.pathname.startsWith('/news');
+  // Company pages are a separate history entry. Do not keep a stale company
+  // open on competitions or news, or Back is replaced into that company again.
+  if (onCompetitionsOrNews && !urlCompany && companyId) {
+    setCompanyId(null);
+  } else if (urlCompany && urlCompany !== companyId) {
     setCompanyId(urlCompany);
   }
   const [actuatorType, setActuatorType] = useState<'linear' | 'rotary'>('linear');
@@ -1234,10 +1239,10 @@ export default function App() {
   // their path so backing out of a company returns to that page.
   useEffect(() => {
     if (!companyId) return;
-    const keepPath = location.pathname.startsWith('/competitions') || location.pathname.startsWith('/news');
-    const currentPath = keepPath
-      ? location.pathname.replace(/\/$/, '')
-      : (TAB_TO_PATH[activeTab] || '/');
+    // Competitions and news keep their own query (filters, category). A stale
+    // company id must not replace those history entries.
+    if (location.pathname.startsWith('/competitions') || location.pathname.startsWith('/news')) return;
+    const currentPath = TAB_TO_PATH[activeTab] || '/';
     const next = `${currentPath}?company=${companyId}`;
     if (`${location.pathname}${location.search}` !== next) {
       navigate(next, { replace: true });

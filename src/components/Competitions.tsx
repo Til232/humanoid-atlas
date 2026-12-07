@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { companies, competitions } from '../data';
 import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, DisciplineCategory, SourceRef } from '../data';
 import { formatDateRange, formatResultMark } from '../data/competitions/format';
+import Flag from './Flag';
+import ScrollNav from './ScrollNav';
 
 const MEDAL_LABEL: Record<CompetitionMedal, string> = {
   gold: 'Gold',
@@ -63,13 +65,84 @@ function RobotName({ result }: { result: CompetitionResult }) {
   );
 }
 
-function Metric({ label, value }: { label: string; value: string }) {
+function isMatchup(rows: CompetitionResult[]): boolean {
+  return rows.length > 0 && rows.length <= 3 && rows.every((row) => !row.medal);
+}
+
+function participant(row: CompetitionResult): string {
+  return row.teamName || row.robotName;
+}
+
+function Matchup({ rows }: { rows: CompetitionResult[] }) {
+  const ordered = [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
+  if (ordered.length === 2) {
+    const [first, second] = ordered;
+    const method = first.displayMark || second.displayMark;
+    return (
+      <article className="oem-image-card">
+        <div className="oem-image-card__info">
+          <span className="oem-image-card__name">{participant(first)} vs {participant(second)}</span>
+          <span className="oem-image-card__country">{first.rank === 1 ? 'Winner' : 'Result'}</span>
+        </div>
+        {method && (
+          <div className="oem-image-card__info">
+            <span className="oem-image-card__name">{method}</span>
+          </div>
+        )}
+        {ordered.map((row) => (
+          <div key={row.id} className="oem-image-card__info">
+            <span className="oem-image-card__name">
+              <RobotName result={row} />
+              {row.teamName && row.teamName !== row.robotName ? ` · ${row.teamName}` : ''}
+            </span>
+            <span className="oem-image-card__country">{row.displayMark || (row.rank === 1 ? 'Winner' : '')}</span>
+          </div>
+        ))}
+        {ordered.flatMap((row) => paragraphs(row.notes || '')).map((line, index) => (
+          <p key={index} className="bom-note">{line}</p>
+        ))}
+        <div className="oem-image-card__info">
+          <SourceLinks sources={ordered.flatMap((row) => row.sources)} />
+        </div>
+      </article>
+    );
+  }
   return (
-    <div className="metric-row">
-      <span className="metric-label">{label}</span>
-      <span className="metric-value">{value}</span>
+    <div className="oem-image-grid">
+      {ordered.map((row) => (
+        <article key={row.id} className="oem-image-card">
+          <div className="oem-image-card__info">
+            <span className="oem-image-card__name">{participant(row)}</span>
+            <span className="oem-image-card__country">{row.rank === 1 ? 'Winner' : row.displayMark || 'Result'}</span>
+          </div>
+          <div className="oem-image-card__info">
+            <span className="oem-image-card__name"><RobotName result={row} /></span>
+          </div>
+          {row.displayMark && row.rank !== 1 && (
+            <div className="oem-image-card__info">
+              <span className="oem-image-card__name">{row.displayMark}</span>
+            </div>
+          )}
+          {paragraphs(row.notes || '').map((line, index) => (
+            <p key={index} className="bom-note">{line}</p>
+          ))}
+          <div className="oem-image-card__info">
+            <SourceLinks sources={row.sources} />
+          </div>
+        </article>
+      ))}
     </div>
   );
+}
+
+function listMatchup(event: CompetitionEvent): string | null {
+  if (event.disciplines.length !== 1) return null;
+  const rows = event.results.filter((row) => row.disciplineId === event.disciplines[0].id);
+  if (!isMatchup(rows)) return null;
+  const ordered = [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
+  if (ordered.length === 2) return `${participant(ordered[0])} vs ${participant(ordered[1])}`;
+  if (ordered.length === 1) return ordered[0].displayMark || participant(ordered[0]);
+  return ordered.map((row) => participant(row)).join(' · ');
 }
 
 function ResultsTable({
@@ -164,63 +237,58 @@ function ResultsTable({
 }
 
 function EventDetail({ event, disciplineId }: { event: CompetitionEvent; disciplineId: string | null }) {
+  const [params, setParams] = useSearchParams();
   const categories = CATEGORY_ORDER.filter((category) => event.disciplines.some((discipline) => discipline.category === category));
-  const focusCategory = event.disciplines.find((discipline) => discipline.id === disciplineId)?.category ?? 'all';
-  const [category, setCategory] = useState<DisciplineCategory | 'all'>(focusCategory);
+  const requested = params.get('category');
+  const category: DisciplineCategory | 'all' = requested && categories.includes(requested as DisciplineCategory)
+    ? requested as DisciplineCategory
+    : 'all';
   const visible = event.disciplines.filter((discipline) => category === 'all' || discipline.category === category);
+  const place = [event.location.city, event.location.country].filter(Boolean).join(', ');
+  const noteLines = paragraphs(event.notes || '');
 
   useEffect(() => {
-    if (!disciplineId) return;
-    document.getElementById(`discipline-${disciplineId}`)?.scrollIntoView({ block: 'start' });
-  }, [disciplineId, event.id, category]);
+    const targetId = disciplineId
+      ?? (category === 'all' ? null : event.disciplines.find((discipline) => discipline.category === category)?.id);
+    if (!targetId) return;
+    document.getElementById(`discipline-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [category, disciplineId, event.id, event.disciplines]);
 
-  const place = [event.location.venue, event.location.city, event.location.country].filter(Boolean).join(' · ');
-  const noteLines = paragraphs(event.notes || '');
+  function selectCategory(next: DisciplineCategory | 'all') {
+    const nextParams = new URLSearchParams(params);
+    if (next === 'all') nextParams.delete('category');
+    else nextParams.set('category', next);
+    setParams(nextParams);
+  }
 
   return (
     <>
       <nav className="component-nav">
-        <Link className="component-btn" to="/competitions">All competitions</Link>
+        <Link className="component-btn component-btn--back" to="/competitions">‹ Competitions</Link>
       </nav>
       {categories.length > 1 && (
-        <nav className="component-nav">
-          <span className="component-btn component-btn--back">Category</span>
-          <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => setCategory('all')}>All</button>
+        <ScrollNav label="Category">
+          <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => selectCategory('all')}>All</button>
           {categories.map((item) => (
             <button
               key={item}
               type="button"
               className={`component-btn ${category === item ? 'component-btn--active' : ''}`}
-              onClick={() => setCategory(item)}
+              onClick={() => selectCategory(item)}
             >
               {CATEGORY_LABEL[item]}
             </button>
           ))}
-        </nav>
+        </ScrollNav>
       )}
       <div className="oems-view">
         <div className="bom-section">
           <h3 className="section-title">{event.name}</h3>
-          <h4 className="cut-subtitle">{event.seriesName} · {event.year}</h4>
-          {noteLines.map((line, index) => (
-            <p key={index} className="bom-note">{line}</p>
-          ))}
-          <div className="metrics">
-            <Metric label="Dates" value={formatDateRange(event.startDate, event.endDate)} />
-            <Metric label="Venue" value={place} />
-            {event.edition && <Metric label="Edition" value={event.edition} />}
-            {event.timezone && <Metric label="Timezone" value={event.timezone} />}
-            {event.organizers.length > 0 && <Metric label="Organizers" value={event.organizers.join('; ')} />}
-            {event.teamCount != null && <Metric label="Teams" value={String(event.teamCount)} />}
-            {event.countryCount != null && <Metric label="Countries" value={String(event.countryCount)} />}
-            <Metric label="Disciplines" value={String(event.disciplines.length)} />
-            <Metric label="Results" value={String(event.results.length)} />
-          </div>
-          {event.officialDisciplineCount != null && event.officialDisciplineCount !== event.disciplines.length && (
-            <p className="bom-note">
-              This dataset includes {event.disciplines.length} of {event.officialDisciplineCount} official disciplines.
-            </p>
-          )}
+          <h4 className="cut-subtitle">
+            {event.seriesName} · {formatDateRange(event.startDate, event.endDate)} · {place}{' '}
+            <Flag code={event.location.country} />
+            {' '}· {event.disciplines.length} disciplines · {event.results.length} results
+          </h4>
           <div className="hpjm-detail__docs">
             {event.url && (
               <a href={event.url} target="_blank" rel="noopener noreferrer">Official site</a>
@@ -231,6 +299,19 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
               </a>
             ))}
           </div>
+          {noteLines.length > 0 && (
+            <details>
+              <summary className="cut-subtitle">Event notes</summary>
+              {noteLines.map((line, index) => (
+                <p key={index} className="bom-note">{line}</p>
+              ))}
+              {event.officialDisciplineCount != null && event.officialDisciplineCount !== event.disciplines.length && (
+                <p className="bom-note">
+                  This dataset includes {event.disciplines.length} of {event.officialDisciplineCount} official disciplines.
+                </p>
+              )}
+            </details>
+          )}
         </div>
 
         {visible.map((discipline) => {
@@ -239,14 +320,16 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
           return (
             <div key={discipline.id} id={`discipline-${discipline.id}`} className="bom-section">
               <h3 className={`section-title${focused ? ' cap-matrix__row--focused' : ''}`}>{discipline.name}</h3>
-              <h4 className="cut-subtitle">{discipline.category}</h4>
+              <h4 className="cut-subtitle">{CATEGORY_LABEL[discipline.category]}</h4>
               {paragraphs(discipline.scoringNotes || '').map((line, index) => (
                 <p key={index} className="bom-note">{line}</p>
               ))}
-              {rows.length > 0 ? (
-                <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
-              ) : (
+              {rows.length === 0 ? (
                 <p className="bom-note">No results recorded for this discipline.</p>
+              ) : isMatchup(rows) ? (
+                <Matchup rows={rows} />
+              ) : (
+                <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
               )}
             </div>
           );
@@ -257,16 +340,26 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
 }
 
 function EventList() {
-  const [series, setSeries] = useState('all');
-  const [year, setYear] = useState<'all' | number>('all');
-  const [country, setCountry] = useState('all');
-
+  const [params, setParams] = useSearchParams();
   const seriesOptions = [...new Map(competitions.map((event) => [event.seriesId, event.seriesName])).entries()]
     .map(([id, name]) => ({ id, name }))
     .sort((a, b) => a.name.localeCompare(b.name));
   const years = [...new Set(competitions.map((event) => event.year))].sort((a, b) => b - a);
   const countries = [...new Set(competitions.map((event) => event.location.country))].sort();
+  const seriesParam = params.get('series') ?? 'all';
+  const yearParam = params.get('year') ?? 'all';
+  const countryParam = params.get('country') ?? 'all';
+  const series = seriesOptions.some((option) => option.id === seriesParam) ? seriesParam : 'all';
+  const year = years.some((value) => String(value) === yearParam) ? Number(yearParam) : 'all';
+  const country = countries.includes(countryParam as typeof countries[number]) ? countryParam : 'all';
   const resultCount = competitions.reduce((sum, event) => sum + event.results.length, 0);
+
+  function update(key: 'series' | 'year' | 'country', value: string) {
+    const next = new URLSearchParams(params);
+    if (value === 'all') next.delete(key);
+    else next.set(key, value);
+    setParams(next);
+  }
 
   const filtered = competitions.filter((event) => {
     if (series !== 'all' && event.seriesId !== series) return false;
@@ -279,51 +372,49 @@ function EventList() {
 
   return (
     <>
-      <nav className="component-nav">
-        <span className="component-btn component-btn--back">Series</span>
-        <button type="button" className={`component-btn ${series === 'all' ? 'component-btn--active' : ''}`} onClick={() => setSeries('all')}>All</button>
+      <ScrollNav label="Series">
+        <button type="button" className={`component-btn ${series === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('series', 'all')}>All</button>
         {seriesOptions.map((option) => (
           <button
             key={option.id}
             type="button"
             className={`component-btn ${series === option.id ? 'component-btn--active' : ''}`}
-            onClick={() => setSeries(series === option.id ? 'all' : option.id)}
+            onClick={() => update('series', series === option.id ? 'all' : option.id)}
           >
             {option.name}
           </button>
         ))}
-      </nav>
-      <nav className="component-nav">
-        <span className="component-btn component-btn--back">Year</span>
-        <button type="button" className={`component-btn ${year === 'all' ? 'component-btn--active' : ''}`} onClick={() => setYear('all')}>All</button>
+      </ScrollNav>
+      <ScrollNav label="Year">
+        <button type="button" className={`component-btn ${year === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('year', 'all')}>All</button>
         {years.map((value) => (
           <button
             key={value}
             type="button"
             className={`component-btn ${year === value ? 'component-btn--active' : ''}`}
-            onClick={() => setYear(year === value ? 'all' : value)}
+            onClick={() => update('year', year === value ? 'all' : String(value))}
           >
             {value}
           </button>
         ))}
         <span className="component-btn component-btn--back">Country</span>
-        <button type="button" className={`component-btn ${country === 'all' ? 'component-btn--active' : ''}`} onClick={() => setCountry('all')}>All</button>
+        <button type="button" className={`component-btn ${country === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('country', 'all')}>All</button>
         {countries.map((code) => (
           <button
             key={code}
             type="button"
             className={`component-btn ${country === code ? 'component-btn--active' : ''}`}
-            onClick={() => setCountry(country === code ? 'all' : code)}
+            onClick={() => update('country', country === code ? 'all' : code)}
           >
-            {code}
+            {code} <Flag code={code} />
           </button>
         ))}
         {filtersActive && (
-          <button type="button" className="component-btn" onClick={() => { setSeries('all'); setYear('all'); setCountry('all'); }}>
+          <button type="button" className="component-btn" onClick={() => setParams(new URLSearchParams())}>
             Clear
           </button>
         )}
-      </nav>
+      </ScrollNav>
       <div className="oems-view">
         <h4 className="cut-subtitle">
           {competitions.length} events · {resultCount} results · times in seconds · every result keeps its source links
@@ -336,13 +427,13 @@ function EventList() {
               <Link key={event.id} className="oem-image-card" to={`/competitions/${event.id}`}>
                 <div className="oem-image-card__info">
                   <span className="oem-image-card__name">{event.name}</span>
-                  <span className="oem-image-card__country">{event.location.country}</span>
+                  <span className="oem-image-card__country">{event.location.country} <Flag code={event.location.country} /></span>
                 </div>
                 <div className="oem-image-card__info">
                   <span className="oem-image-card__name">
-                    {event.seriesName} · {formatDateRange(event.startDate, event.endDate)}
+                    {listMatchup(event) ?? `${event.seriesName} · ${formatDateRange(event.startDate, event.endDate)}`}
                   </span>
-                  <span className="oem-image-card__country">{event.results.length} results</span>
+                  <span className="oem-image-card__country">{event.results.length} {event.results.length === 1 ? 'result' : 'results'}</span>
                 </div>
               </Link>
             ))}
@@ -366,7 +457,7 @@ export default function Competitions({
     return (
       <>
         <nav className="component-nav">
-          <Link className="component-btn" to="/competitions">All competitions</Link>
+          <Link className="component-btn component-btn--back" to="/competitions">‹ Competitions</Link>
         </nav>
         <div className="oems-view">
           <h3 className="section-title">Competition not found</h3>

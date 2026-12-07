@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { companies, newsItems } from '../data';
 import type { NewsCategory, NewsItem } from '../data';
+import ScrollNav from './ScrollNav';
 
 const CATEGORIES: { id: 'all' | NewsCategory; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -28,46 +28,97 @@ function linkedCompanies(item: NewsItem) {
   });
 }
 
+function matchesQuery(item: NewsItem, query: string): boolean {
+  if (!query) return true;
+  const haystack = [item.title, item.summary, item.source, ...item.tags].join(' ').toLowerCase();
+  return haystack.includes(query);
+}
+
 export default function News() {
-  const [category, setCategory] = useState<'all' | NewsCategory>('all');
-  const [source, setSource] = useState('all');
-  const [tag, setTag] = useState('all');
-  const [query, setQuery] = useState('');
+  const [params, setParams] = useSearchParams();
+  const categoryParam = params.get('category') ?? 'all';
+  const category: 'all' | NewsCategory = CATEGORIES.some((option) => option.id === categoryParam)
+    ? categoryParam as 'all' | NewsCategory
+    : 'all';
+  const sourceParam = params.get('source') ?? 'all';
+  const tagParam = params.get('tag') ?? 'all';
+  const query = params.get('q') ?? '';
+  const q = query.trim().toLowerCase();
 
-  const sources = useMemo(
-    () => [...new Set(newsItems.map((item) => item.source))].sort((a, b) => a.localeCompare(b)),
-    [],
-  );
-  const tags = useMemo(
-    () => [...new Set(newsItems.flatMap((item) => item.tags))].sort((a, b) => a.localeCompare(b)),
-    [],
-  );
+  const pool = newsItems.filter((item) => (category === 'all' || item.category === category) && matchesQuery(item, q));
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return newsItems.filter((item) => {
-      if (category !== 'all' && item.category !== category) return false;
-      if (source !== 'all' && item.source !== source) return false;
-      if (tag !== 'all' && !item.tags.includes(tag)) return false;
-      if (!q) return true;
-      const haystack = [item.title, item.summary, item.source, ...item.tags].join(' ').toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [category, source, tag, query]);
+  const sourceCounts = new Map<string, number>();
+  for (const item of pool) {
+    if (tagParam !== 'all' && !item.tags.includes(tagParam)) continue;
+    sourceCounts.set(item.source, (sourceCounts.get(item.source) ?? 0) + 1);
+  }
+  const sources = [...sourceCounts.entries()]
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  const tagCounts = new Map<string, number>();
+  for (const item of pool) {
+    if (sourceParam !== 'all' && item.source !== sourceParam) continue;
+    for (const name of item.tags) tagCounts.set(name, (tagCounts.get(name) ?? 0) + 1);
+  }
+  const tags = [...tagCounts.entries()]
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  const source = sources.some(([name]) => name === sourceParam) ? sourceParam : 'all';
+  const tag = tags.some(([name]) => name === tagParam) ? tagParam : 'all';
+
+  const filtered = pool.filter((item) => {
+    if (source !== 'all' && item.source !== source) return false;
+    if (tag !== 'all' && !item.tags.includes(tag)) return false;
+    return true;
+  });
 
   const filtersActive = category !== 'all' || source !== 'all' || tag !== 'all' || query.trim() !== '';
 
-  function clearFilters() {
-    setCategory('all');
-    setSource('all');
-    setTag('all');
-    setQuery('');
+  function write(next: URLSearchParams, replace = false) {
+    setParams(next, replace ? { replace: true } : undefined);
+  }
+
+  function setCategory(next: 'all' | NewsCategory) {
+    const updated = new URLSearchParams(params);
+    if (next === 'all') updated.delete('category');
+    else updated.set('category', next);
+    const allowedSources = new Set(newsItems.filter((item) => next === 'all' || item.category === next).map((item) => item.source));
+    if (sourceParam !== 'all' && !allowedSources.has(sourceParam)) updated.delete('source');
+    if (tagParam !== 'all' && !newsItems.some((item) => (next === 'all' || item.category === next) && item.tags.includes(tagParam) && (source === 'all' || item.source === source))) {
+      updated.delete('tag');
+    }
+    write(updated);
+  }
+
+  function setSource(next: string) {
+    const updated = new URLSearchParams(params);
+    if (next === 'all') updated.delete('source');
+    else updated.set('source', next);
+    if (tag !== 'all' && !newsItems.some((item) => (category === 'all' || item.category === category) && (next === 'all' || item.source === next) && item.tags.includes(tag))) {
+      updated.delete('tag');
+    }
+    write(updated);
+  }
+
+  function setTag(next: string) {
+    const updated = new URLSearchParams(params);
+    if (next === 'all') updated.delete('tag');
+    else updated.set('tag', next);
+    write(updated);
+  }
+
+  function setQuery(next: string) {
+    const updated = new URLSearchParams(params);
+    if (!next) updated.delete('q');
+    else updated.set('q', next);
+    write(updated, true);
   }
 
   return (
     <>
-      <nav className="component-nav">
-        <span className="component-btn component-btn--back">Category</span>
+      <ScrollNav label="Category">
         {CATEGORIES.map((option) => (
           <button
             key={option.id}
@@ -78,38 +129,36 @@ export default function News() {
             {option.label}
           </button>
         ))}
-      </nav>
-      <nav className="component-nav">
-        <span className="component-btn component-btn--back">Source</span>
+      </ScrollNav>
+      <ScrollNav label="Source">
         <button type="button" className={`component-btn ${source === 'all' ? 'component-btn--active' : ''}`} onClick={() => setSource('all')}>All</button>
-        {sources.map((name) => (
+        {sources.map(([name, count]) => (
           <button
             key={name}
             type="button"
             className={`component-btn ${source === name ? 'component-btn--active' : ''}`}
             onClick={() => setSource(source === name ? 'all' : name)}
           >
-            {name}
+            {name} {count}
           </button>
         ))}
-      </nav>
-      <nav className="component-nav">
-        <span className="component-btn component-btn--back">Tag</span>
+      </ScrollNav>
+      <ScrollNav label="Tag">
         <button type="button" className={`component-btn ${tag === 'all' ? 'component-btn--active' : ''}`} onClick={() => setTag('all')}>All</button>
-        {tags.map((name) => (
+        {tags.map(([name, count]) => (
           <button
             key={name}
             type="button"
             className={`component-btn ${tag === name ? 'component-btn--active' : ''}`}
             onClick={() => setTag(tag === name ? 'all' : name)}
           >
-            {name}
+            {name} {count}
           </button>
         ))}
         {filtersActive && (
-          <button type="button" className="component-btn" onClick={clearFilters}>Clear</button>
+          <button type="button" className="component-btn" onClick={() => write(new URLSearchParams())}>Clear</button>
         )}
-      </nav>
+      </ScrollNav>
       <div className="oems-view">
         <div className="search-wrapper">
           <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
