@@ -87,4 +87,32 @@ const FLAGS: Record<string, ReactNode> = {
       <rect y="8" width="18" height="4" fill="#ed2939" />
     </>
   ),
+  GB: (
+    <>
+      <rect width="18" height="12" fill="#012169" />
+      <path d="M0 0 L18 12 M18 0 L0 12" stroke="#fff" strokeWidth="2.4" />
+      <path d="M0 0 L18 12 M18 0 L0 12" stroke="#c8102e" strokeWidth="1.2" />
+      <rect x="7.2" width="3.6" height="12" fill="#fff" />
+      <rect y="4.2" width="18" height="3.6" fill="#fff" />
+      <rect x="7.8" width="2.4" height="12" fill="#c8102e" />
+      <rect y="4.8" width="18" height="2.4" fill="#c8102e" />
+    </>
+  ),
+  IT: (
+    <>
+      <rect width="6" height="12" fill="#009246" />
+      <rect x="6" width="6" height="12" fill="#fff" />
+      <rect x="12" width="6" height="12" fill="#ce2b37" />
+    </>
+  ),
+  IM: (
+    <>
+      <rect width="18" height="12" fill="#cf142b" />
+      <g fill="#f6d36b" transform="translate(9 6)">
+        <path d="M0-3.1c1.1.2 1.8 1 1.8 2 0 .6-.4 1-.9 1-.6 0-1-.5-1-1.1 0-.6.3-1.2.1-1.9z" />
+        <path d="M2.7 1.5c-.4 1-1.3 1.7-2.3 1.8-.6.1-1-.3-.9-.8.1-.6.7-.8 1.2-1 .7-.3 1.3-.8 2-1.5z" />
+        <path d="M-2.7 1.5c.4 1 1.3 1.7 2.3 1.8.6.1 1-.3.9-.8-.1-.6-.7-.8-1.2-1-.7-.3-1.3-.8-2-1.5z" />
+      </g>
+    </>
+  ),
 };

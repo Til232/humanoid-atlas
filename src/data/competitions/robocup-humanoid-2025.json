@@ -162,7 +162,7 @@
       "oemKey": "booster",
       "unlistedRobot": true,
       "teamName": "Tsinghua Hephaestus",
-      "notes": "Organization: Tsinghua University.\nReported result: Best Humanoid.\nv0.1 mapped atlasOemId 'booster' as present, but the exact model was not named or was unverified, so robotId was omitted.",
+      "notes": "Organization: Tsinghua University.\nReported result: Best Humanoid.",
       "displayMark": "Best Humanoid"
     },
     {
@@ -181,7 +181,7 @@
       "oemKey": "booster",
       "unlistedRobot": true,
       "teamName": "Boosted HTWK",
-      "notes": "Organization: HTWK Leipzig.\nReported result: Best Humanoid, 2nd.\nv0.1 mapped atlasOemId 'booster_k1' as present, but the exact model was not named or was unverified, so robotId was omitted.",
+      "notes": "Organization: HTWK Leipzig.\nReported result: Best Humanoid, 2nd.",
       "displayMark": "Best Humanoid, 2nd"
     },
     {

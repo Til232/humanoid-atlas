@@ -261,7 +261,7 @@
       "oemKey": "tiangong",
       "unlistedRobot": true,
       "teamName": "天工",
-      "notes": "Organization: 北京人形机器人创新中心有限公司.\nOfficial/reported time after autonomy conversion, per Beijing press and X-Humanoid.\nAlso reported by Beijing Youth Daily / kw.beijing.gov.cn and 京报网/CCTV.\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot.\nOfficial medal table (北京经信) confirms 天工 / Tiangong Ultra / 21.50 s."
+      "notes": "Organization: 北京人形机器人创新中心有限公司.\nOfficial/reported time after autonomy conversion, per Beijing press and X-Humanoid.\nAlso reported by Beijing Youth Daily / kw.beijing.gov.cn and 京报网/CCTV.\nOfficial medal table (北京经信) confirms 天工 / Tiangong Ultra / 21.50 s."
     },
     {
       "id": "whrg-2025-athletics-100m-2",
@@ -288,7 +288,7 @@
       "oemKey": "unitree",
       "unlistedRobot": true,
       "teamName": "灵翌科技",
-      "notes": "Organization: 北京灵翌科技有限公司 (Unitree subsidiary).\nOfficial medal table lists silver 灵翌科技 / 宇树H1 / 22秒08. This resolves the v0.3 conflict: Beijing Youth Daily gave the team names without times, English ledgers gave the H1 times without teams; the official table gives both together. Original conflict is kept in the event notes.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked.",
+      "notes": "Organization: 北京灵翌科技有限公司 (Unitree subsidiary).\nOfficial medal table lists silver 灵翌科技 / 宇树H1 / 22秒08. Beijing Youth Daily gave the team names without times, English ledgers gave the H1 times without teams; the official table gives both together.",
       "value": 22.08,
       "unit": "s",
       "valueKind": "time"
@@ -318,7 +318,7 @@
       "oemKey": "unitree",
       "unlistedRobot": true,
       "teamName": "高羿科技",
-      "notes": "Organization: 高羿科技 (Unitree subsidiary).\nOfficial medal table lists bronze 高羿科技 / 宇树H1 / 24秒53. See the silver row for how the v0.3 conflict was resolved.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked.",
+      "notes": "Organization: 高羿科技 (Unitree subsidiary).\nOfficial medal table lists bronze 高羿科技 / 宇树H1 / 24秒53.",
       "value": 24.53,
       "unit": "s",
       "valueKind": "time"
@@ -355,7 +355,7 @@
       "oemKey": "unitree",
       "unlistedRobot": true,
       "teamName": "上海高羿科技 / Shanghai Gaoyi Technology",
-      "notes": "Official result is 1:28.03 (88.03 s). IT Home reports this as the scored time and 1:23.03 as the undiscounted stopwatch time (无折扣真实秒表计时); the two must not be swapped. Baoshan District and IT Home name Shanghai Gaoyi Technology (Unitree wholly-owned subsidiary) as the winning team, on a Unitree H1.\nOrganization: 宇树科技.\nUnitree/IT Home also cite a raw stopwatch time of 1:23.03.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id.\nManufacturer appears in the Atlas, but not this exact model; no robotId set (atlas snapshot had unitree)."
+      "notes": "Official result is 1:28.03 (88.03 s). IT Home reports this as the scored time and 1:23.03 as the undiscounted stopwatch time (无折扣真实秒表计时); the two must not be swapped. Baoshan District and IT Home name Shanghai Gaoyi Technology (Unitree wholly-owned subsidiary) as the winning team, on a Unitree H1.\nOrganization: 宇树科技.\nUnitree/IT Home also cite a raw stopwatch time of 1:23.03."
     },
     {
       "id": "whrg-2025-athletics-400m-2",
@@ -378,7 +378,7 @@
       "oemKey": "tiangong",
       "unlistedRobot": true,
       "teamName": "天卓",
-      "notes": "Official medal table: silver 天卓 / 天工Ultra / 1分35秒92.\nTiangong Ultra / X-Humanoid has no Company.id in the Atlas snapshot.",
+      "notes": "Official medal table: silver 天卓 / 天工Ultra / 1分35秒92.",
       "value": 95.92,
       "unit": "s",
       "valueKind": "time"
@@ -411,7 +411,7 @@
       "oemKey": "unitree",
       "unlistedRobot": true,
       "teamName": "灵翌科技",
-      "notes": "Official medal table lists gold 灵翌科技 / 宇树H1 / 6分34秒 (rounded); IT Home (Unitree recap) gives 6:34.40, stored as 394.4 s.\nTeam naming differs: IT Home credits 宇树科技, the official table and 智东西 credit 灵翌科技 (Unitree's Beijing subsidiary); the official table is used for teamName.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked."
+      "notes": "Official medal table lists gold 灵翌科技 / 宇树H1 / 6分34秒 (rounded); IT Home (Unitree recap) gives 6:34.40.\nTeam naming differs: IT Home credits 宇树科技, the official table and 智东西 credit 灵翌科技 (Unitree's Beijing subsidiary); the team name follows the official table."
     },
     {
       "id": "whrg-2025-athletics-1500m-2",
@@ -434,7 +434,7 @@
       "oemKey": "tiangong",
       "unlistedRobot": true,
       "teamName": "天骄",
-      "notes": "Official medal table: silver 天骄 / 天工Ultra / 6分55秒.\nTiangong Ultra / X-Humanoid has no Company.id in the Atlas snapshot.",
+      "notes": "Official medal table: silver 天骄 / 天工Ultra / 6分55秒.",
       "value": 415.0,
       "unit": "s",
       "valueKind": "time"
@@ -463,7 +463,7 @@
       "oemKey": "unitree",
       "unlistedRobot": true,
       "teamName": "宇树科技",
-      "notes": "Organization: 宇树科技.\nUnitree/IT Home describe this as a raw stopwatch time (真实秒表计时).\nRobot model for the relay is not explicitly restated in the IT Home list beyond Unitree's medal recap; CCTV confirms Unitree won the relay.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id.\nManufacturer appears in the Atlas, but not this exact model; no robotId set (atlas snapshot had unitree).\nOfficial medal table: gold 宇树科技 / 宇树H1 / 1分48秒78."
+      "notes": "Organization: 宇树科技.\nUnitree/IT Home describe this as a raw stopwatch time (真实秒表计时).\nRobot model for the relay is not explicitly restated in the IT Home list beyond Unitree's medal recap; CCTV confirms Unitree won the relay.\nOfficial medal table: gold 宇树科技 / 宇树H1 / 1分48秒78."
     },
     {
       "id": "whrg-2025-athletics-4x100-2",
@@ -486,7 +486,7 @@
       "oemKey": "tiangong",
       "unlistedRobot": true,
       "teamName": "天工",
-      "notes": "Official medal table: silver 天工 / 天工Ultra / 2分22秒79.\nTiangong Ultra / X-Humanoid has no Company.id in the Atlas snapshot.",
+      "notes": "Official medal table: silver 天工 / 天工Ultra / 2分22秒79.",
       "value": 142.79,
       "unit": "s",
       "valueKind": "time"
@@ -548,7 +548,7 @@
       "oemKey": "booster",
       "unlistedRobot": false,
       "teamName": "清华火神队 / Tsinghua Hephaestus",
-      "notes": "Organization: Tsinghua University.\nReported result: 1-0.\nBeijing Youth Daily: first half Tsinghua scored after HTWK 'helped' an own goal; second half 0-0. Robot model T1 is reported in some Chinese coverage of the same tournament but is not in this particular Beijing Youth Daily text — treated as unverified here unless separately sourced.\nUnverified model attribution: Booster T1.\nv0.1 mapped atlasOemId 'booster' as present, but the exact model was not named or was unverified, so robotId was omitted.\nOfficial medal table lists the robot as 加速进化T1 (Booster T1), an exact Atlas model (booster).",
+      "notes": "Organization: Tsinghua University.\nReported result: 1-0.\nBeijing Youth Daily: first half Tsinghua scored after HTWK 'helped' an own goal; second half 0-0. The T1 robot model is reported in some Chinese coverage of the same tournament, but not in this Beijing Youth Daily article.\nOfficial medal table lists the robot as 加速进化T1 (Booster T1).",
       "displayMark": "1-0",
       "robotId": "booster",
       "oemId": "booster"
@@ -572,7 +572,7 @@
       ],
       "unlistedRobot": false,
       "teamName": "HTWK Robots + Nao Devils",
-      "notes": "Organization: Germany (as reported).\nReported result: 0-1.\nOfficial medal table lists the robot as 加速进化T1 (Booster T1), an exact Atlas model (booster).",
+      "notes": "Organization: Germany (as reported).\nReported result: 0-1.\nOfficial medal table lists the robot as 加速进化T1 (Booster T1).",
       "displayMark": "0-1",
       "robotId": "booster",
       "oemId": "booster",
@@ -655,7 +655,7 @@
       "oemKey": "tiangong",
       "oemName": "Beijing Humanoid Robot Innovation Center (X-Humanoid / Tiangong)",
       "teamName": "天骁",
-      "notes": "Official medal table: bronze 天骁 / 天工Ultra / 1分40秒92.\nTiangong Ultra / X-Humanoid has no Company.id in the Atlas snapshot."
+      "notes": "Official medal table: bronze 天骁 / 天工Ultra / 1分40秒92."
     },
     {
       "id": "whrg-2025-athletics-1500m-3",
@@ -677,7 +677,7 @@
       "oemKey": "unitree",
       "oemName": "Unitree",
       "teamName": "宇树科技",
-      "notes": "Official medal table: bronze 宇树科技 / 宇树H1 / 7分10秒.\nAtlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked."
+      "notes": "Official medal table: bronze 宇树科技 / 宇树H1 / 7分10秒."
     },
     {
       "id": "whrg-2025-athletics-4x100-3",
@@ -746,7 +746,7 @@
       "oemKey": "noetix",
       "oemName": "Noetix Robotics",
       "teamName": "松延动力小顽童",
-      "notes": "Robot model: 新京报 (31 Aug 2025) states Noetix's E1 won the standing long jump with 1.25 m, not the N2. Atlas 'noetix' is the N2, so not linked."
+      "notes": "Robot model: 新京报 (31 Aug 2025) states Noetix's E1 won the standing long jump with 1.25 m, not the N2."
     },
     {
       "id": "whrg-2025-athletics-standing-long-jump-2",
@@ -822,7 +822,7 @@
       "oemKey": "robotera",
       "oemName": "RobotEra",
       "teamName": "星动纪元",
-      "notes": "Official medal table: 星动L7. Atlas Company.id 'robotera' is RobotEra (L7), an exact model match.\n智东西 gives 95.641 cm for this jump."
+      "notes": "Official medal table: 星动L7.\n智东西 gives 95.641 cm for this jump."
     },
     {
       "id": "whrg-2025-athletics-standing-high-jump-2",
@@ -864,7 +864,7 @@
       "oemKey": "magiclab",
       "oemName": "MagicLab",
       "teamName": "魔法原子MagicLab",
-      "notes": "Official medal table: 魔法原子 MagicBot Z1. Atlas 'magiclab' is MagicBot G1, not Z1, so not linked."
+      "notes": "Official medal table: 魔法原子 MagicBot Z1."
     },
     {
       "id": "whrg-2025-gymnastics-floor-1",
@@ -896,7 +896,7 @@
       "oemKey": "noetix",
       "oemName": "Noetix Robotics",
       "teamName": "松延动力小顽童",
-      "notes": "新京报 (31 Aug 2025): Noetix N2 won the freestyle gymnastics; Atlas 'noetix' is the N2, exact match."
+      "notes": "新京报 (31 Aug 2025): Noetix N2 won the freestyle gymnastics."
     },
     {
       "id": "whrg-2025-gymnastics-floor-2",
@@ -942,7 +942,7 @@
       "oemKey": "noetix",
       "oemName": "Noetix Robotics",
       "teamName": "博远智行1队",
-      "notes": "Official medal table: robot column 松延动力 without a model; not linked."
+      "notes": "Official medal table: robot column 松延动力 without a model."
     },
     {
       "id": "whrg-2025-football-3v3-1",
@@ -1045,7 +1045,7 @@
       "oemKey": "unitree",
       "oemName": "Unitree",
       "teamName": "BIGAI-UniTree (北京通用人工智能研究院)",
-      "notes": "CONFLICT: official medal table says 宇树G1, 智东西 says H1. robotId withheld; robotName follows the official table."
+      "notes": "Sources conflict: the official medal table says 宇树G1, 智东西 says H1. The robot name follows the official table."
     },
     {
       "id": "whrg-2025-dance-solo-2",
@@ -1073,7 +1073,7 @@
       "oemKey": "noetix",
       "oemName": "Noetix Robotics",
       "teamName": "北京舞蹈学院&松延动力联合代表队",
-      "notes": "Official medal table: robot 松延动力. 新京报 (31 Aug 2025) states the N2 took the solo dance silver; exact Atlas model."
+      "notes": "Official medal table: robot 松延动力. 新京报 (31 Aug 2025) states the N2 took the solo dance silver."
     },
     {
       "id": "whrg-2025-dance-solo-3",
@@ -1161,7 +1161,7 @@
       "oemKey": "unitree",
       "oemName": "Unitree",
       "teamName": "常州海毅欧智能科技有限公司",
-      "notes": "Official medal table: 宇树H1. Atlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked."
+      "notes": "Official medal table: 宇树H1."
     },
     {
       "id": "whrg-2025-wushu-1",
@@ -1185,7 +1185,7 @@
       "valueKind": "points",
       "unlistedRobot": true,
       "teamName": "PNDBOTICS",
-      "notes": "Official medal table: Adam. Not in the Atlas snapshot."
+      "notes": "Official medal table: Adam."
     },
     {
       "id": "whrg-2025-wushu-2",
@@ -1207,7 +1207,7 @@
       "oemKey": "unitree",
       "oemName": "Unitree",
       "teamName": "深图灵·智竞队",
-      "notes": "Official medal table: 宇树H1. Atlas has unitree (G1) and unitree_h2 (H2), but no dedicated H1 id; not linked."
+      "notes": "Official medal table: 宇树H1."
     },
     {
       "id": "whrg-2025-wushu-3",
@@ -1227,7 +1227,7 @@
       "valueKind": "points",
       "unlistedRobot": true,
       "teamName": "视界H1",
-      "notes": "Official medal table robot column: 视界H1 (not the Unitree H1; same-name model of the team). Not linked."
+      "notes": "Official medal table robot column: 视界H1 (not the Unitree H1; same-name model of the team)."
     },
     {
       "id": "whrg-2025-improvisation-popularity-award-1",

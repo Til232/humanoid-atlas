@@ -20,6 +20,9 @@ export interface CompetitionAppearance {
   result: CompetitionResult;
 }
 
+export { competitionCopy, eventCategories, COMPETITION_CATEGORIES, COMPETITION_CATEGORY_LABEL } from './copy';
+export type { CompetitionCategoryId, CompetitionCopy } from './copy';
+
 /** Results whose robotId is this Company.id. oemKey is not a match. */
 export function competitionRecordForRobot(robotId: string): CompetitionAppearance[] {
   const rows: CompetitionAppearance[] = [];
