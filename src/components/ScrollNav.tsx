@@ -1,7 +1,15 @@
 import { useRef, type ReactNode } from 'react';
 
 /** Horizontal tab row. Trackpad and touch pan it; a mouse drag scrolls without activating a tab. */
-export default function ScrollNav({ label, children }: { label: string; children: ReactNode }) {
+export default function ScrollNav({
+  label,
+  children,
+  wrap = false,
+}: {
+  label: string;
+  children: ReactNode;
+  wrap?: boolean;
+}) {
   const ref = useRef<HTMLElement>(null);
 
   function onPointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -32,7 +40,11 @@ export default function ScrollNav({ label, children }: { label: string; children
   }
 
   return (
-    <nav className="component-nav component-nav--scroll" ref={ref} onPointerDown={onPointerDown}>
+    <nav
+      className={`component-nav ${wrap ? 'component-nav--wrap' : 'component-nav--scroll'}`}
+      ref={ref}
+      onPointerDown={wrap ? undefined : onPointerDown}
+    >
       <span className="component-btn component-btn--back">{label}</span>
       {children}
     </nav>

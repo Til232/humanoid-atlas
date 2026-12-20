@@ -360,7 +360,7 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
       <Podium event={event} disciplineId={featured.id} />
 
       {categories.length > 1 && (
-        <ScrollNav label="Category">
+        <ScrollNav label="Category" wrap>
           <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => selectCategory('all')}>All</button>
           {categories.map((item) => (
             <button
@@ -556,7 +556,7 @@ function EventList() {
         </p>
       </header>
 
-      <ScrollNav label="Category">
+      <ScrollNav label="Category" wrap>
         <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('category', 'all')}>
           All {competitions.filter((event) => (year === 'all' || event.year === year) && (country === 'all' || event.location.country === country)).length}
         </button>

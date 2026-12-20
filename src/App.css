@@ -224,6 +224,19 @@ body {
   cursor: grabbing;
 }
 
+.component-nav--wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  overflow-y: visible;
+  scrollbar-width: none;
+  cursor: default;
+  row-gap: 0;
+}
+
+.component-nav--wrap::-webkit-scrollbar {
+  display: none;
+}
+
 .flag {
   display: inline-block;
   width: 1.5em;
@@ -7907,9 +7920,14 @@ body:has(.se-page)::-webkit-scrollbar { display: none; }
 
 /* ========== COMPETITIONS FLAGSHIP ========== */
 .comp-page {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 32px 88px;
+  width: 100%;
+  padding: 32px;
+  padding-bottom: 88px;
+}
+
+.comp-page .component-nav {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .comp-hero {
@@ -7994,8 +8012,8 @@ body:has(.se-page)::-webkit-scrollbar { display: none; }
 
 .comp-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
   margin-top: 20px;
 }
 
@@ -8003,14 +8021,6 @@ body:has(.se-page)::-webkit-scrollbar { display: none; }
 .comp-card__summary,
 .comp-card__title {
   min-width: 0;
-}
-
-@media (min-width: 900px) {
-  .comp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1180px) {
-  .comp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .comp-card {
@@ -8389,4 +8399,8 @@ body:has(.se-page)::-webkit-scrollbar { display: none; }
   .cap-matrix--results .comp-sources {
     justify-content: flex-start;
   }
+}
+
+@media (max-width: 480px) {
+  .comp-page { padding: 12px 12px 96px; }
 }
