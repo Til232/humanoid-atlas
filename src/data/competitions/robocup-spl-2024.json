@@ -66,7 +66,7 @@
       "unlistedRobot": true,
       "teamName": "B-Human",
       "autonomy": "autonomous",
-      "notes": "Organization: Universität Bremen and DFKI, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: Universität Bremen and DFKI, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Won the final 10-0 vs HTWK Robots"
     },
     {
@@ -91,7 +91,7 @@
       "unlistedRobot": true,
       "teamName": "HTWK Robots",
       "autonomy": "autonomous",
-      "notes": "Organization: Leipzig University of Applied Sciences, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: Leipzig University of Applied Sciences, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Lost the final 0-10"
     },
     {
@@ -116,7 +116,7 @@
       "unlistedRobot": true,
       "teamName": "RoboEireann",
       "autonomy": "autonomous",
-      "notes": "Organization: Maynooth University, Ireland.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: Maynooth University, Ireland.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Won 3rd-place match 3-0 vs HULKs"
     },
     {
@@ -141,7 +141,7 @@
       "unlistedRobot": true,
       "teamName": "HULKs",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-5",
@@ -165,7 +165,7 @@
       "unlistedRobot": true,
       "teamName": "SPQR Team",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-6",
@@ -189,7 +189,7 @@
       "unlistedRobot": true,
       "teamName": "Nao Devils",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-7",
@@ -213,7 +213,7 @@
       "unlistedRobot": true,
       "teamName": "Bembelbots",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-8",
@@ -237,7 +237,7 @@
       "unlistedRobot": true,
       "teamName": "rUNSWift",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-9",
@@ -261,7 +261,7 @@
       "unlistedRobot": true,
       "teamName": "Berlin United",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-champions-cup-10",
@@ -285,7 +285,7 @@
       "unlistedRobot": true,
       "teamName": "NomadZ",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-challenge-shield-1",
@@ -309,7 +309,7 @@
       "unlistedRobot": true,
       "teamName": "WisTex United",
       "autonomy": "autonomous",
-      "notes": "Organization: University of Wisconsin-Madison and The University of Texas at Austin, USA.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: University of Wisconsin-Madison and The University of Texas at Austin, USA.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Won the shield final 8-0 vs R-ZWEI KICKERS"
     },
     {
@@ -334,7 +334,7 @@
       "unlistedRobot": true,
       "teamName": "R-ZWEI KICKERS",
       "autonomy": "autonomous",
-      "notes": "Organization: University of Applied Sciences Kaiserslautern, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Organization: University of Applied Sciences Kaiserslautern, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-challenge-shield-3",
@@ -358,7 +358,7 @@
       "unlistedRobot": true,
       "teamName": "RedBackBots",
       "autonomy": "autonomous",
-      "notes": "Organization: RMIT University, Melbourne, Australia.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Organization: RMIT University, Melbourne, Australia.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-challenge-shield-4",
@@ -382,7 +382,7 @@
       "unlistedRobot": true,
       "teamName": "Naova",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2024-challenge-shield-5",
@@ -406,7 +406,7 @@
       "unlistedRobot": true,
       "teamName": "Dutch Nao Team",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     }
   ],
   "notes": "Autonomous 5-a-side style soccer on identical NAO humanoids. In 2026 the SPL merged with the Humanoid League into the Humanoid Soccer League (already in robocup-hsl-2026).\nTechnical challenge results exist on the official page as a cross table and are not copied."

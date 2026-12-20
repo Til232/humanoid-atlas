@@ -1,8 +1,30 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { companies, competitions } from '../data';
-import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, DisciplineCategory, SourceRef } from '../data';
+import type { CompetitionAppearance, CompetitionEvent, CompetitionMedal, CompetitionResult, SourceRef } from '../data';
+import {
+  COMPETITION_CATEGORIES,
+  COMPETITION_CATEGORY_LABEL,
+  categoryForDiscipline,
+  competitionCopy,
+  type CompetitionCategoryId,
+} from '../data/competitions/copy';
 import { formatDateRange, formatResultMark } from '../data/competitions/format';
+import {
+  atlasRobot,
+  disciplineWinner,
+  englishDisciplineName,
+  extraSources,
+  featuredDiscipline,
+  featuredWinner,
+  matchesCategory,
+  noteParagraphs,
+  officialSite,
+  podiumFor,
+  teamLabel,
+  verifiedRobotImage,
+  winnerLabel,
+} from '../data/competitions/present';
 import Flag from './Flag';
 import ScrollNav from './ScrollNav';
 
@@ -19,25 +41,10 @@ const AUTONOMY_LABEL = {
   unknown: 'Unknown',
 } as const;
 
-const CATEGORY_ORDER: DisciplineCategory[] = ['track', 'field', 'combat', 'football', 'performance', 'scenario', 'other'];
-
-const CATEGORY_LABEL: Record<DisciplineCategory, string> = {
-  track: 'Track',
-  field: 'Field',
-  combat: 'Combat',
-  football: 'Football',
-  performance: 'Performance',
-  scenario: 'Scenario',
-  other: 'Other',
-};
-
-function paragraphs(text: string): string[] {
-  return text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
-}
-
 function SourceLinks({ sources }: { sources: SourceRef[] }) {
+  if (sources.length === 0) return null;
   return (
-    <span className="hpjm-detail__docs">
+    <span className="comp-sources">
       {sources.map((source, index) => (
         <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer">
           {source.label}
@@ -52,97 +59,68 @@ function RobotName({ result }: { result: CompetitionResult }) {
     ? companies.find((company) => company.id === result.robotId && company.type === 'oem')
     : undefined;
   if (linked && result.robotId) {
-    return (
-      <span className="hpjm-detail__docs">
-        <Link to={`/oems?company=${result.robotId}`}>{result.robotName}</Link>
-      </span>
-    );
+    return <Link to={`/oems?company=${result.robotId}`}>{result.robotName}</Link>;
   }
   return (
-    <span className="cap-matrix__text" title={result.unlistedRobot ? 'Not in the atlas' : undefined}>
+    <span title={result.unlistedRobot ? 'Not in the atlas' : undefined}>
       {result.robotName}
     </span>
   );
 }
 
-function isMatchup(rows: CompetitionResult[]): boolean {
-  return rows.length > 0 && rows.length <= 3 && rows.every((row) => !row.medal);
+function initials(name: string): string {
+  const parts = name.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '—';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[1][0] ?? ''}`.toUpperCase();
 }
 
-function participant(row: CompetitionResult): string {
-  return row.teamName || row.robotName;
-}
-
-function Matchup({ rows }: { rows: CompetitionResult[] }) {
-  const ordered = [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
-  if (ordered.length === 2) {
-    const [first, second] = ordered;
-    const method = first.displayMark || second.displayMark;
+function RobotThumb({
+  result,
+  size = 'card',
+}: {
+  result: CompetitionResult | null;
+  size?: 'card' | 'podium' | 'hero';
+}) {
+  const src = verifiedRobotImage(result);
+  const [failed, setFailed] = useState(false);
+  const label = result ? winnerLabel(result) : 'Winner';
+  if (src && !failed) {
     return (
-      <article className="oem-image-card">
-        <div className="oem-image-card__info">
-          <span className="oem-image-card__name">{participant(first)} vs {participant(second)}</span>
-          <span className="oem-image-card__country">{first.rank === 1 ? 'Winner' : 'Result'}</span>
-        </div>
-        {method && (
-          <div className="oem-image-card__info">
-            <span className="oem-image-card__name">{method}</span>
-          </div>
-        )}
-        {ordered.map((row) => (
-          <div key={row.id} className="oem-image-card__info">
-            <span className="oem-image-card__name">
-              <RobotName result={row} />
-              {row.teamName && row.teamName !== row.robotName ? ` · ${row.teamName}` : ''}
-            </span>
-            <span className="oem-image-card__country">{row.displayMark || (row.rank === 1 ? 'Winner' : '')}</span>
-          </div>
-        ))}
-        {ordered.flatMap((row) => paragraphs(row.notes || '')).map((line, index) => (
-          <p key={index} className="bom-note">{line}</p>
-        ))}
-        <div className="oem-image-card__info">
-          <SourceLinks sources={ordered.flatMap((row) => row.sources)} />
-        </div>
-      </article>
+      <img
+        className={`comp-thumb comp-thumb--${size}`}
+        src={src}
+        alt=""
+        onError={() => setFailed(true)}
+      />
     );
   }
   return (
-    <div className="oem-image-grid">
-      {ordered.map((row) => (
-        <article key={row.id} className="oem-image-card">
-          <div className="oem-image-card__info">
-            <span className="oem-image-card__name">{participant(row)}</span>
-            <span className="oem-image-card__country">{row.rank === 1 ? 'Winner' : row.displayMark || 'Result'}</span>
-          </div>
-          <div className="oem-image-card__info">
-            <span className="oem-image-card__name"><RobotName result={row} /></span>
-          </div>
-          {row.displayMark && row.rank !== 1 && (
-            <div className="oem-image-card__info">
-              <span className="oem-image-card__name">{row.displayMark}</span>
-            </div>
-          )}
-          {paragraphs(row.notes || '').map((line, index) => (
-            <p key={index} className="bom-note">{line}</p>
-          ))}
-          <div className="oem-image-card__info">
-            <SourceLinks sources={row.sources} />
-          </div>
-        </article>
-      ))}
+    <div className={`comp-thumb comp-thumb--${size} comp-thumb--fallback`} aria-hidden="true">
+      <span>{initials(label)}</span>
     </div>
   );
 }
 
-function listMatchup(event: CompetitionEvent): string | null {
-  if (event.disciplines.length !== 1) return null;
-  const rows = event.results.filter((row) => row.disciplineId === event.disciplines[0].id);
-  if (!isMatchup(rows)) return null;
-  const ordered = [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
-  if (ordered.length === 2) return `${participant(ordered[0])} vs ${participant(ordered[1])}`;
-  if (ordered.length === 1) return ordered[0].displayMark || participant(ordered[0]);
-  return ordered.map((row) => participant(row)).join(' · ');
+function WinnerStrip({ event }: { event: CompetitionEvent }) {
+  const winner = featuredWinner(event);
+  const company = atlasRobot(winner?.robotId);
+  return (
+    <div className="comp-winner">
+      <RobotThumb result={winner} size="card" />
+      <div className="comp-winner__meta">
+        <span className="comp-winner__kicker">Winner</span>
+        <span className="comp-winner__robot">{winner ? winnerLabel(winner) : 'Winner not published'}</span>
+        <span className="comp-winner__team">
+          {company?.name || teamLabel(winner) || 'Team not listed'}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function isMatchup(rows: CompetitionResult[]): boolean {
+  return rows.length > 0 && rows.length <= 3 && rows.every((row) => !row.medal);
 }
 
 function ResultsTable({
@@ -158,8 +136,9 @@ function ResultsTable({
 }) {
   const showEvent = rows.some((row) => row.event);
   const showDiscipline = rows.some((row) => row.disciplineName);
+  const columnCount = 7 + (showEvent ? 1 : 0) + (showDiscipline ? 1 : 0);
   return (
-    <div className="cap-matrix cap-matrix--standards">
+    <div className="cap-matrix cap-matrix--standards cap-matrix--results">
       <table className="cap-matrix__table">
         <thead>
           <tr>
@@ -170,8 +149,8 @@ function ResultsTable({
             </th>
             <th className="cap-matrix__cap-header"><span>Medal</span></th>
             <th className="cap-matrix__cap-header"><span>Mark</span></th>
-            <th className="cap-matrix__cap-header"><span>Robot</span></th>
-            <th className="cap-matrix__cap-header"><span>Team</span></th>
+            <th className="cap-matrix__cap-header cap-matrix__person-header"><span>Robot</span></th>
+            <th className="cap-matrix__cap-header cap-matrix__person-header"><span>Team</span></th>
             <th className="cap-matrix__cap-header"><span>Autonomy</span></th>
             <th className="cap-matrix__cap-header"><span>Sources</span></th>
           </tr>
@@ -179,11 +158,12 @@ function ResultsTable({
         <tbody>
           {rows.map((row) => {
             const { result } = row;
+            const notes = noteParagraphs(result.notes || '');
             return (
-              <tr key={row.key} className="cap-matrix__row">
-                {showEvent && row.event && (
-                  <td className="cap-matrix__tool-name">
-                    <span className="hpjm-detail__docs">
+              <Fragment key={row.key}>
+                <tr className="cap-matrix__row">
+                  {showEvent && row.event && (
+                    <td className="cap-matrix__tool-name" data-label="Event">
                       {row.onOpenEvent ? (
                         <a
                           href={`/competitions/${row.event.id}`}
@@ -192,42 +172,48 @@ function ResultsTable({
                             row.onOpenEvent?.(row.event!.id);
                           }}
                         >
-                          {row.event.name}
+                          {competitionCopy(row.event).title}
                         </a>
                       ) : (
-                        <Link to={`/competitions/${row.event.id}`}>{row.event.name}</Link>
+                        <Link to={`/competitions/${row.event.id}`}>{competitionCopy(row.event).title}</Link>
                       )}
-                    </span>
+                    </td>
+                  )}
+                  {showDiscipline && (
+                    <td className="cap-matrix__cell" data-label="Discipline"><span className="cap-matrix__text">{row.disciplineName}</span></td>
+                  )}
+                  <td className={showEvent ? 'cap-matrix__cell' : 'cap-matrix__tool-name'} data-label="Rank">
+                    <span className="cap-matrix__text">{result.rank == null ? '—' : result.rank}</span>
                   </td>
+                  <td className="cap-matrix__cell" data-label="Medal">
+                    <span className="cap-matrix__text">{result.medal ? MEDAL_LABEL[result.medal] : '—'}</span>
+                  </td>
+                  <td className="cap-matrix__cell" data-label="Mark">
+                    <span className="cap-matrix__text">{formatResultMark(result)}</span>
+                  </td>
+                  <td className="cap-matrix__cell cap-matrix__person" data-label="Robot">
+                    <span className="cap-matrix__person-name"><RobotName result={result} /></span>
+                  </td>
+                  <td className="cap-matrix__cell cap-matrix__person" data-label="Team">
+                    <span className="cap-matrix__person-name">{result.teamName || '—'}</span>
+                  </td>
+                  <td className="cap-matrix__cell" data-label="Autonomy">
+                    <span className="cap-matrix__text">{result.autonomy ? AUTONOMY_LABEL[result.autonomy] : '—'}</span>
+                  </td>
+                  <td className="cap-matrix__cell" data-label="Sources">
+                    <SourceLinks sources={result.sources} />
+                  </td>
+                </tr>
+                {notes.length > 0 && (
+                  <tr className="cap-matrix__note-row">
+                    <td colSpan={columnCount}>
+                      {notes.map((line, index) => (
+                        <span key={index} className="cap-matrix__note">{line}</span>
+                      ))}
+                    </td>
+                  </tr>
                 )}
-                {showDiscipline && (
-                  <td className="cap-matrix__cell"><span className="cap-matrix__text">{row.disciplineName}</span></td>
-                )}
-                <td className={showEvent ? 'cap-matrix__cell' : 'cap-matrix__tool-name'}>
-                  <span className="cap-matrix__text">{result.rank == null ? '--' : result.rank}</span>
-                </td>
-                <td className="cap-matrix__cell">
-                  <span className="cap-matrix__text">{result.medal ? MEDAL_LABEL[result.medal] : '--'}</span>
-                </td>
-                <td className="cap-matrix__cell">
-                  <span className="cap-matrix__text">{formatResultMark(result)}</span>
-                </td>
-                <td className="cap-matrix__cell">
-                  <RobotName result={result} />
-                  {paragraphs(result.notes || '').map((line, index) => (
-                    <span key={index} className="cap-matrix__text">{line}</span>
-                  ))}
-                </td>
-                <td className="cap-matrix__cell">
-                  <span className="cap-matrix__text">{result.teamName || '--'}</span>
-                </td>
-                <td className="cap-matrix__cell">
-                  <span className="cap-matrix__text">{result.autonomy ? AUTONOMY_LABEL[result.autonomy] : '--'}</span>
-                </td>
-                <td className="cap-matrix__cell">
-                  <SourceLinks sources={result.sources} />
-                </td>
-              </tr>
+              </Fragment>
             );
           })}
         </tbody>
@@ -236,38 +222,145 @@ function ResultsTable({
   );
 }
 
+function Matchup({ rows }: { rows: CompetitionResult[] }) {
+  const ordered = [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
+  return (
+    <div className="comp-matchup">
+      {ordered.map((row) => (
+        <article key={row.id} className="comp-matchup__side">
+          <RobotThumb result={row} size="podium" />
+          <div>
+            <p className="comp-matchup__place">{row.rank === 1 ? 'Winner' : row.rank === 2 ? 'Runner-up' : 'Result'}</p>
+            <p className="comp-matchup__name"><RobotName result={row} /></p>
+            {row.teamName && row.teamName !== row.robotName && (
+              <p className="comp-matchup__team">{row.teamName}</p>
+            )}
+            {row.displayMark && <p className="comp-matchup__mark">{row.displayMark}</p>}
+            {noteParagraphs(row.notes || '').map((line, index) => (
+              <p key={index} className="comp-note">{line}</p>
+            ))}
+            <SourceLinks sources={row.sources} />
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Podium({ event, disciplineId }: { event: CompetitionEvent; disciplineId: string }) {
+  const podium = podiumFor(event, disciplineId);
+  const winner = disciplineWinner(event, disciplineId);
+  const rows = podium.length > 0 ? podium : winner ? [winner] : [];
+  if (rows.length === 0) {
+    return (
+      <section className="comp-podium">
+        <h2 className="comp-section-title">Winner spotlight</h2>
+        <p className="comp-note">No ranked winner is published for the featured track.</p>
+      </section>
+    );
+  }
+  return (
+    <section className="comp-podium">
+      <h2 className="comp-section-title">Winner spotlight</h2>
+      <div className={`comp-podium__grid comp-podium__grid--${Math.min(rows.length, 3)}`}>
+        {rows.map((row) => {
+          const company = atlasRobot(row.robotId);
+          return (
+            <article key={row.id} className={`comp-podium__card${row.rank === 1 ? ' comp-podium__card--gold' : ''}`}>
+              <RobotThumb result={row} size="hero" />
+              <p className="comp-podium__place">
+                {row.medal ? MEDAL_LABEL[row.medal] : row.rank === 1 ? 'Winner' : `Place ${row.rank}`}
+              </p>
+              <h3 className="comp-podium__robot"><RobotName result={row} /></h3>
+              <p className="comp-podium__team">{company?.name || teamLabel(row) || 'Team not listed'}</p>
+              <p className="comp-podium__mark">{formatResultMark(row)}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function EventDetail({ event, disciplineId }: { event: CompetitionEvent; disciplineId: string | null }) {
+  const copy = competitionCopy(event);
   const [params, setParams] = useSearchParams();
-  const categories = CATEGORY_ORDER.filter((category) => event.disciplines.some((discipline) => discipline.category === category));
+  const categories = copy.categories;
   const requested = params.get('category');
-  const category: DisciplineCategory | 'all' = requested && categories.includes(requested as DisciplineCategory)
-    ? requested as DisciplineCategory
+  const category: CompetitionCategoryId | 'all' = requested && categories.includes(requested as CompetitionCategoryId)
+    ? requested as CompetitionCategoryId
     : 'all';
-  const visible = event.disciplines.filter((discipline) => category === 'all' || discipline.category === category);
-  const place = [event.location.city, event.location.country].filter(Boolean).join(', ');
-  const noteLines = paragraphs(event.notes || '');
+  const visible = event.disciplines.filter((discipline) => category === 'all' || categoryForDiscipline(event, discipline) === category);
+  const featured = featuredDiscipline(event);
+  const requestedTrack = params.get('track');
+  const activeTrack = visible.some((discipline) => discipline.id === requestedTrack)
+    ? requestedTrack!
+    : visible.some((discipline) => discipline.id === disciplineId)
+      ? disciplineId!
+      : visible[0]?.id ?? featured.id;
+  const place = [event.location.venue, event.location.city, event.location.country].filter(Boolean).join(' · ');
+  const official = officialSite(event);
+  const sources = extraSources(event);
+  const noteLines = noteParagraphs(event.notes || '');
+  const activeDiscipline = visible.find((discipline) => discipline.id === activeTrack) ?? visible[0];
 
   useEffect(() => {
-    const targetId = disciplineId
-      ?? (category === 'all' ? null : event.disciplines.find((discipline) => discipline.category === category)?.id);
+    const targetId = disciplineId ?? (requestedTrack || null);
     if (!targetId) return;
     document.getElementById(`discipline-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [category, disciplineId, event.id, event.disciplines]);
+  }, [disciplineId, requestedTrack, event.id]);
 
-  function selectCategory(next: DisciplineCategory | 'all') {
+  function selectCategory(next: CompetitionCategoryId | 'all') {
     const nextParams = new URLSearchParams(params);
     if (next === 'all') nextParams.delete('category');
     else nextParams.set('category', next);
+    nextParams.delete('track');
+    setParams(nextParams);
+  }
+
+  function selectTrack(next: string) {
+    const nextParams = new URLSearchParams(params);
+    nextParams.set('track', next);
     setParams(nextParams);
   }
 
   return (
-    <>
+    <div className="comp-page">
       <nav className="component-nav">
         <Link className="component-btn component-btn--back" to="/competitions">‹ Competitions</Link>
       </nav>
+      <header className="comp-hero">
+        <div className="comp-hero__badges">
+          {copy.categories.map((id) => (
+            <span key={id} className="comp-badge">{COMPETITION_CATEGORY_LABEL[id]}</span>
+          ))}
+          <span className="comp-badge comp-badge--sub">{copy.subDiscipline}</span>
+        </div>
+        <h1 className="comp-hero__title">{copy.title}</h1>
+        {copy.originalTitle && copy.originalTitle !== copy.title && (
+          <p className="comp-hero__original">{copy.originalTitle}</p>
+        )}
+        <p className="comp-hero__summary">{copy.summary}</p>
+        <p className="comp-hero__meta">
+          {formatDateRange(event.startDate, event.endDate)}
+          {' · '}
+          {place} <Flag code={event.location.country} />
+          {' · '}
+          {event.disciplines.length} {event.disciplines.length === 1 ? 'track' : 'tracks'}
+          {' · '}
+          {event.results.length} {event.results.length === 1 ? 'result' : 'results'}
+        </p>
+        {official && (
+          <p className="comp-hero__official">
+            <a href={official.url} target="_blank" rel="noopener noreferrer">{official.label}</a>
+          </p>
+        )}
+      </header>
+
+      <Podium event={event} disciplineId={featured.id} />
+
       {categories.length > 1 && (
-        <ScrollNav label="Category">
+        <ScrollNav label="Category" wrap>
           <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => selectCategory('all')}>All</button>
           {categories.map((item) => (
             <button
@@ -276,85 +369,165 @@ function EventDetail({ event, disciplineId }: { event: CompetitionEvent; discipl
               className={`component-btn ${category === item ? 'component-btn--active' : ''}`}
               onClick={() => selectCategory(item)}
             >
-              {CATEGORY_LABEL[item]}
+              {COMPETITION_CATEGORY_LABEL[item]}
             </button>
           ))}
         </ScrollNav>
       )}
-      <div className="oems-view">
-        <div className="bom-section">
-          <h3 className="section-title">{event.name}</h3>
-          <h4 className="cut-subtitle">
-            {event.seriesName} · {formatDateRange(event.startDate, event.endDate)} · {place}{' '}
-            <Flag code={event.location.country} />
-            {' '}· {event.disciplines.length} disciplines · {event.results.length} results
-          </h4>
-          <div className="hpjm-detail__docs">
-            {event.url && (
-              <a href={event.url} target="_blank" rel="noopener noreferrer">Official site</a>
-            )}
-            {event.sources.map((source, index) => (
-              <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.label}
-              </a>
-            ))}
-          </div>
+
+      {visible.length > 8 && (
+        <nav className="comp-jump" aria-label="Jump to track">
+          <span className="comp-jump__label">Jump to track</span>
+          {visible.map((discipline) => (
+            <a
+              key={discipline.id}
+              href={`#discipline-${discipline.id}`}
+              className={`comp-jump__link${activeTrack === discipline.id ? ' comp-jump__link--active' : ''}`}
+              onClick={(click) => {
+                click.preventDefault();
+                selectTrack(discipline.id);
+                document.getElementById(`discipline-${discipline.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              {englishDisciplineName(discipline.name)}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      {visible.length > 1 && visible.length <= 8 && (
+        <div className="comp-tabs" role="tablist" aria-label="Result tracks">
+          {visible.map((discipline) => (
+            <button
+              key={discipline.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === discipline.id}
+              className={`comp-tab${activeTrack === discipline.id ? ' comp-tab--active' : ''}`}
+              onClick={() => selectTrack(discipline.id)}
+            >
+              {englishDisciplineName(discipline.name)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {visible.length <= 8 && activeDiscipline && (
+        <DisciplineResults
+          event={event}
+          discipline={activeDiscipline}
+          focused={disciplineId === activeDiscipline.id}
+        />
+      )}
+
+      {visible.length > 8 && (
+        <div className="comp-accordion">
+          {visible.map((discipline) => (
+            <details
+              key={discipline.id}
+              id={`discipline-${discipline.id}`}
+              className="comp-accordion__item"
+              open={activeTrack === discipline.id}
+            >
+              <summary onClick={(click) => {
+                click.preventDefault();
+                selectTrack(discipline.id);
+              }}
+              >
+                {englishDisciplineName(discipline.name)}
+              </summary>
+              <DisciplineResults event={event} discipline={discipline} focused={disciplineId === discipline.id} hideTitle />
+            </details>
+          ))}
+        </div>
+      )}
+
+      {(noteLines.length > 0 || sources.length > 0) && (
+        <section className="comp-notes">
           {noteLines.length > 0 && (
             <details>
-              <summary className="cut-subtitle">Event notes</summary>
+              <summary>Event notes</summary>
               {noteLines.map((line, index) => (
-                <p key={index} className="bom-note">{line}</p>
+                <p key={index} className="comp-note">{line}</p>
               ))}
               {event.officialDisciplineCount != null && event.officialDisciplineCount !== event.disciplines.length && (
-                <p className="bom-note">
+                <p className="comp-note">
                   This dataset includes {event.disciplines.length} of {event.officialDisciplineCount} official disciplines.
                 </p>
               )}
             </details>
           )}
-        </div>
-
-        {visible.map((discipline) => {
-          const rows = event.results.filter((result) => result.disciplineId === discipline.id);
-          const focused = disciplineId === discipline.id;
-          return (
-            <div key={discipline.id} id={`discipline-${discipline.id}`} className="bom-section">
-              <h3 className={`section-title${focused ? ' cap-matrix__row--focused' : ''}`}>{discipline.name}</h3>
-              <h4 className="cut-subtitle">{CATEGORY_LABEL[discipline.category]}</h4>
-              {paragraphs(discipline.scoringNotes || '').map((line, index) => (
-                <p key={index} className="bom-note">{line}</p>
-              ))}
-              {rows.length === 0 ? (
-                <p className="bom-note">No results recorded for this discipline.</p>
-              ) : isMatchup(rows) ? (
-                <Matchup rows={rows} />
-              ) : (
-                <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
-              )}
+          {sources.length > 0 && (
+            <div className="comp-notes__sources">
+              <h2 className="comp-section-title">Sources</h2>
+              <SourceLinks sources={sources} />
             </div>
-          );
-        })}
-      </div>
-    </>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
+function DisciplineResults({
+  event,
+  discipline,
+  focused,
+  hideTitle = false,
+}: {
+  event: CompetitionEvent;
+  discipline: CompetitionEvent['disciplines'][number];
+  focused: boolean;
+  hideTitle?: boolean;
+}) {
+  const rows = event.results.filter((result) => result.disciplineId === discipline.id);
+  return (
+    <section id={`discipline-${discipline.id}`} className={`comp-track${focused ? ' comp-track--focused' : ''}`}>
+      {!hideTitle && (
+        <>
+          <p className="comp-badge comp-badge--sub">{COMPETITION_CATEGORY_LABEL[categoryForDiscipline(event, discipline)]}</p>
+          <h2 className="comp-section-title">{englishDisciplineName(discipline.name)}</h2>
+        </>
+      )}
+      {noteParagraphs(discipline.scoringNotes || '').map((line, index) => (
+        <p key={index} className="comp-note">{line}</p>
+      ))}
+      {rows.length === 0 ? (
+        <p className="comp-note">No results recorded for this track.</p>
+      ) : isMatchup(rows) ? (
+        <Matchup rows={rows} />
+      ) : (
+        <ResultsTable rows={rows.map((result) => ({ key: result.id, result }))} />
+      )}
+    </section>
   );
 }
 
 function EventList() {
   const [params, setParams] = useSearchParams();
-  const seriesOptions = [...new Map(competitions.map((event) => [event.seriesId, event.seriesName])).entries()]
-    .map(([id, name]) => ({ id, name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
   const years = [...new Set(competitions.map((event) => event.year))].sort((a, b) => b - a);
   const countries = [...new Set(competitions.map((event) => event.location.country))].sort();
-  const seriesParam = params.get('series') ?? 'all';
   const yearParam = params.get('year') ?? 'all';
   const countryParam = params.get('country') ?? 'all';
-  const series = seriesOptions.some((option) => option.id === seriesParam) ? seriesParam : 'all';
+  const categoryParam = params.get('category') ?? 'all';
   const year = years.some((value) => String(value) === yearParam) ? Number(yearParam) : 'all';
   const country = countries.includes(countryParam as typeof countries[number]) ? countryParam : 'all';
+  const category: CompetitionCategoryId | 'all' = COMPETITION_CATEGORIES.some((item) => item.id === categoryParam)
+    ? categoryParam as CompetitionCategoryId
+    : 'all';
   const resultCount = competitions.reduce((sum, event) => sum + event.results.length, 0);
 
-  function update(key: 'series' | 'year' | 'country', value: string) {
+  const categoryCounts = new Map<CompetitionCategoryId, number>();
+  for (const item of COMPETITION_CATEGORIES) categoryCounts.set(item.id, 0);
+  for (const event of competitions) {
+    if (year !== 'all' && event.year !== year) continue;
+    if (country !== 'all' && event.location.country !== country) continue;
+    for (const id of competitionCopy(event).categories) {
+      categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
+    }
+  }
+
+  function update(key: 'year' | 'country' | 'category', value: string) {
     const next = new URLSearchParams(params);
     if (value === 'all') next.delete(key);
     else next.set(key, value);
@@ -362,26 +535,39 @@ function EventList() {
   }
 
   const filtered = competitions.filter((event) => {
-    if (series !== 'all' && event.seriesId !== series) return false;
     if (year !== 'all' && event.year !== year) return false;
     if (country !== 'all' && event.location.country !== country) return false;
+    if (!matchesCategory(event, category)) return false;
     return true;
   });
 
-  const filtersActive = series !== 'all' || year !== 'all' || country !== 'all';
+  const filtersActive = year !== 'all' || country !== 'all' || category !== 'all';
 
   return (
-    <>
-      <ScrollNav label="Series">
-        <button type="button" className={`component-btn ${series === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('series', 'all')}>All</button>
-        {seriesOptions.map((option) => (
+    <div className="comp-page">
+      <header className="comp-hero comp-hero--index">
+        <p className="comp-badge">Competitions</p>
+        <h1 className="comp-hero__title">Humanoid robot competitions</h1>
+        <p className="comp-hero__summary">
+          Race, combat, soccer, real-world tasks, and open challenges, with sourced results for every recorded event.
+        </p>
+        <p className="comp-hero__meta">
+          {competitions.length} events · {resultCount} results · times in seconds
+        </p>
+      </header>
+
+      <ScrollNav label="Category" wrap>
+        <button type="button" className={`component-btn ${category === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('category', 'all')}>
+          All {competitions.filter((event) => (year === 'all' || event.year === year) && (country === 'all' || event.location.country === country)).length}
+        </button>
+        {COMPETITION_CATEGORIES.map((item) => (
           <button
-            key={option.id}
+            key={item.id}
             type="button"
-            className={`component-btn ${series === option.id ? 'component-btn--active' : ''}`}
-            onClick={() => update('series', series === option.id ? 'all' : option.id)}
+            className={`component-btn ${category === item.id ? 'component-btn--active' : ''}`}
+            onClick={() => update('category', category === item.id ? 'all' : item.id)}
           >
-            {option.name}
+            {item.label} {categoryCounts.get(item.id) ?? 0}
           </button>
         ))}
       </ScrollNav>
@@ -397,7 +583,8 @@ function EventList() {
             {value}
           </button>
         ))}
-        <span className="component-btn component-btn--back">Country</span>
+      </ScrollNav>
+      <ScrollNav label="Country">
         <button type="button" className={`component-btn ${country === 'all' ? 'component-btn--active' : ''}`} onClick={() => update('country', 'all')}>All</button>
         {countries.map((code) => (
           <button
@@ -415,32 +602,38 @@ function EventList() {
           </button>
         )}
       </ScrollNav>
-      <div className="oems-view">
-        <h4 className="cut-subtitle">
-          {competitions.length} events · {resultCount} results · times in seconds · every result keeps its source links
-        </h4>
-        {filtered.length === 0 ? (
-          <p className="bom-note">No events match these filters.</p>
-        ) : (
-          <div className="oem-image-grid">
-            {filtered.map((event) => (
-              <Link key={event.id} className="oem-image-card" to={`/competitions/${event.id}`}>
-                <div className="oem-image-card__info">
-                  <span className="oem-image-card__name">{event.name}</span>
-                  <span className="oem-image-card__country">{event.location.country} <Flag code={event.location.country} /></span>
+
+      {filtered.length === 0 ? (
+        <p className="comp-note">No events match these filters.</p>
+      ) : (
+        <div className="comp-grid">
+          {filtered.map((event) => {
+            const copy = competitionCopy(event);
+            return (
+              <Link key={event.id} className="comp-card" to={`/competitions/${event.id}`}>
+                <div className="comp-card__badges">
+                  {copy.categories.map((id) => (
+                    <span key={id} className="comp-badge">{COMPETITION_CATEGORY_LABEL[id]}</span>
+                  ))}
+                  <span className="comp-badge comp-badge--sub">{copy.subDiscipline}</span>
                 </div>
-                <div className="oem-image-card__info">
-                  <span className="oem-image-card__name">
-                    {listMatchup(event) ?? `${event.seriesName} · ${formatDateRange(event.startDate, event.endDate)}`}
-                  </span>
-                  <span className="oem-image-card__country">{event.results.length} {event.results.length === 1 ? 'result' : 'results'}</span>
-                </div>
+                <h2 className="comp-card__title">{copy.title}</h2>
+                {copy.originalTitle && copy.originalTitle !== copy.title && (
+                  <p className="comp-card__original">{copy.originalTitle}</p>
+                )}
+                <p className="comp-card__summary">{copy.summary}</p>
+                <p className="comp-card__meta">
+                  {formatDateRange(event.startDate, event.endDate)}
+                  {' · '}
+                  {event.location.city} <Flag code={event.location.country} />
+                </p>
+                <WinnerStrip event={event} />
               </Link>
-            ))}
-          </div>
-        )}
-      </div>
-    </>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -455,15 +648,13 @@ export default function Competitions({
   const event = competitions.find((item) => item.id === eventId);
   if (!event) {
     return (
-      <>
+      <div className="comp-page">
         <nav className="component-nav">
           <Link className="component-btn component-btn--back" to="/competitions">‹ Competitions</Link>
         </nav>
-        <div className="oems-view">
-          <h3 className="section-title">Competition not found</h3>
-          <p className="bom-note">No event with id “{eventId}”.</p>
-        </div>
-      </>
+        <h1 className="comp-hero__title">Competition not found</h1>
+        <p className="comp-note">No event with id “{eventId}”.</p>
+      </div>
     );
   }
   return <EventDetail key={`${event.id}:${disciplineId ?? ''}`} event={event} disciplineId={disciplineId} />;

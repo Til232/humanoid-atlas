@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { companies, newsItems } from '../data';
 import type { NewsCategory, NewsItem } from '../data';
+import Flag from './Flag';
 import ScrollNav from './ScrollNav';
 
 const CATEGORIES: { id: 'all' | NewsCategory; label: string }[] = [
@@ -193,7 +194,10 @@ export default function News() {
                   </div>
                   <div className="oem-image-card__info">
                     <span className="oem-image-card__country">{item.category}</span>
-                    <a className="oem-image-card__country" href={item.url} target="_blank" rel="noopener noreferrer">{item.source}</a>
+                    <a className="oem-image-card__country news-source" href={item.url} target="_blank" rel="noopener noreferrer">
+                      {item.sourceCountry ? <Flag code={item.sourceCountry} /> : null}
+                      {item.source}
+                    </a>
                     {linked.map((company) => (
                       <Link key={company.id} className="oem-image-card__country" to={`/oems?company=${company.id}`}>
                         {company.name}

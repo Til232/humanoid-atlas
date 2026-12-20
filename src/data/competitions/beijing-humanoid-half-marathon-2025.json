@@ -65,7 +65,7 @@
       "oemKey": "tiangong",
       "unlistedRobot": true,
       "teamName": "天工队",
-      "notes": "Organization: 北京人形机器人创新中心有限公司.\nThe Beijing Humanoid Robot Innovation Center / Tiangong / X-Humanoid has no Company.id in the Atlas snapshot."
+      "notes": "Organization: 北京人形机器人创新中心有限公司."
     },
     {
       "id": "beijing-humanoid-half-marathon-2025-half-marathon-2",
@@ -86,7 +86,7 @@
       "oemKey": "noetix",
       "unlistedRobot": false,
       "teamName": "松延动力小顽童队",
-      "notes": "Organization: 松延动力.\nTime not given in the Xinhua report used for the place.\nXinhua names the team; IT Home names the N2 model."
+      "notes": "Organization: 松延动力.\nTime not given in the Xinhua report.\nXinhua names the team; IT Home names the N2 model."
     },
     {
       "id": "beijing-humanoid-half-marathon-2025-half-marathon-3",
@@ -105,7 +105,7 @@
       "oemKey": "xingzhe",
       "unlistedRobot": true,
       "teamName": "行者二号队",
-      "notes": "Organization: 上海卓益得机器人 (as reported by Chinese press).\nTime not given in the Xinhua report used for the place.\nManufacturer attribution follows IT Home / 京报网-style coverage; confirm if used as a hard Atlas link.\n行者 / 卓益得 is not in the Atlas OEM list.\nConfidence: medium (press)."
+      "notes": "Organization: 上海卓益得机器人 (as reported by Chinese press).\nTime not given in the Xinhua report.\nBased on press reports."
     }
   ],
   "edition": "2025",

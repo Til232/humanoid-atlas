@@ -68,7 +68,7 @@
       "oemKey": "honor",
       "unlistedRobot": true,
       "teamName": "齐天大圣队 / Team Monkey King",
-      "notes": "Start number / bib: 自主-009.\nHonor/荣耀 has no Company.id in the Atlas snapshot.",
+      "notes": "Start number / bib: 自主-009.",
       "autonomy": "autonomous"
     },
     {
@@ -91,7 +91,7 @@
       "oemKey": "honor",
       "unlistedRobot": true,
       "teamName": "雷霆闪电队",
-      "notes": "Start number / bib: 自主-011.\nHonor/荣耀 has no Company.id in the Atlas snapshot.",
+      "notes": "Start number / bib: 自主-011.",
       "autonomy": "autonomous"
     },
     {
@@ -114,7 +114,7 @@
       "oemKey": "honor",
       "unlistedRobot": true,
       "teamName": "星火燎原队",
-      "notes": "Start number / bib: 自主-008.\nHonor/荣耀 has no Company.id in the Atlas snapshot.",
+      "notes": "Start number / bib: 自主-008.",
       "autonomy": "autonomous"
     }
   ],
