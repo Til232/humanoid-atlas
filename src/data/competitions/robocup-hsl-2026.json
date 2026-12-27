@@ -177,7 +177,7 @@
       "oemKey": "booster",
       "unlistedRobot": true,
       "teamName": "Tsinghua Hephaestus",
-      "notes": "Organization: Tsinghua University, China.\nReported result: 6-2 in the final vs CAU Mountain&Sea.\nRobot model not stated on the official 2026 results page; T1 is carried over from 2025 coverage and should be confirmed.\nUnverified model attribution: Booster T1.\nv0.1 mapped atlasOemId 'booster' as present, but the exact model was not named or was unverified, so robotId was omitted.",
+      "notes": "Organization: Tsinghua University, China.\nReported result: 6-2 in the final vs CAU Mountain&Sea.\nRobot model not stated on the official 2026 results page.\nRobot model: Booster T1 (not confirmed).",
       "displayMark": "6-2 in the final vs CAU Mountain&Sea"
     },
     {
@@ -250,7 +250,7 @@
       "oemKey": "booster",
       "unlistedRobot": true,
       "teamName": "B-Human",
-      "notes": "Organization: Universität Bremen and DFKI.\nReported result: Best Humanoid Software Award (Game Controller).\nv0.1 mapped atlasOemId 'booster_k1' as present, but the exact model was not named or was unverified, so robotId was omitted.",
+      "notes": "Organization: Universität Bremen and DFKI.\nReported result: Best Humanoid Software Award (Game Controller).",
       "displayMark": "Best Humanoid Software Award (Game Controller)"
     },
     {

@@ -52,7 +52,7 @@
       "unlistedRobot": true,
       "teamName": "PrismBot (vivo)",
       "autonomy": "autonomous",
-      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna. AGIBOT is in the Atlas as 'agibot' = A2-Ultra, a different robot line, so no robotId."
+      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna."
     },
     {
       "id": "agibot-world-challenge-2026-reasoning-to-action-2",
@@ -72,7 +72,7 @@
       "unlistedRobot": true,
       "teamName": "RP-VLA (Shanghai RoboParty)",
       "autonomy": "autonomous",
-      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna. AGIBOT is in the Atlas as 'agibot' = A2-Ultra, a different robot line, so no robotId."
+      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna."
     },
     {
       "id": "agibot-world-challenge-2026-reasoning-to-action-3",
@@ -92,7 +92,7 @@
       "unlistedRobot": true,
       "teamName": "GreenVLA",
       "autonomy": "autonomous",
-      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna. AGIBOT is in the Atlas as 'agibot' = A2-Ultra, a different robot line, so no robotId."
+      "notes": "Offline final on the AGIBOT G2 humanoid (wheeled base) in Vienna."
     }
   ],
   "notes": "526 teams from 27 countries across two tracks; online simulation rounds plus a real-robot final in Vienna. The World Model track is software-only and left out.\nDates are the ICRA 2026 week (1-5 Jun 2026); the exact final day is not stated."

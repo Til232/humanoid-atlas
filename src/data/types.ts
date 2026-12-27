@@ -560,6 +560,11 @@ export interface NewsItem {
   url: string;
   /** Original publisher name */
   source: string;
+  /**
+   * ISO 3166-1 alpha-2 country of the publisher's headquarters.
+   * Null when the country is unclear or the organisation is international.
+   */
+  sourceCountry?: string | null;
   /** ISO-8601 UTC */
   publishedAt: string;
   category: NewsCategory;

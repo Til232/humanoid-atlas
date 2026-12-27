@@ -66,7 +66,7 @@
       "unlistedRobot": true,
       "teamName": "B-Human",
       "autonomy": "autonomous",
-      "notes": "Organization: Universität Bremen and DFKI, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: Universität Bremen and DFKI, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Won the final 3-0 vs RoboEireann"
     },
     {
@@ -91,7 +91,7 @@
       "unlistedRobot": true,
       "teamName": "RoboEireann",
       "autonomy": "autonomous",
-      "notes": "Organization: Maynooth University, Ireland.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: Maynooth University, Ireland.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Lost the final 0-3"
     },
     {
@@ -116,7 +116,7 @@
       "unlistedRobot": true,
       "teamName": "WisTex United",
       "autonomy": "autonomous",
-      "notes": "Organization: University of Wisconsin-Madison and The University of Texas at Austin, USA.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: University of Wisconsin-Madison and The University of Texas at Austin, USA.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Won 3rd-place match 3-0 vs SPQR Team"
     },
     {
@@ -141,7 +141,7 @@
       "unlistedRobot": true,
       "teamName": "SPQR Team",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-5",
@@ -165,7 +165,7 @@
       "unlistedRobot": true,
       "teamName": "HTWK Robots",
       "autonomy": "autonomous",
-      "notes": "Organization: Leipzig University of Applied Sciences, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Organization: Leipzig University of Applied Sciences, Germany.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-6",
@@ -189,7 +189,7 @@
       "unlistedRobot": true,
       "teamName": "Berlin United",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-7",
@@ -213,7 +213,7 @@
       "unlistedRobot": true,
       "teamName": "HULKs",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-8",
@@ -237,7 +237,7 @@
       "unlistedRobot": true,
       "teamName": "Nao Devils",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-9",
@@ -261,7 +261,7 @@
       "unlistedRobot": true,
       "teamName": "Naova",
       "autonomy": "autonomous",
-      "notes": "Organization: École de technologie supérieure, Montréal, Canada.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot.",
+      "notes": "Organization: École de technologie supérieure, Montréal, Canada.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots).",
       "displayMark": "Top-ranked Challenge Shield team"
     },
     {
@@ -286,7 +286,7 @@
       "unlistedRobot": true,
       "teamName": "Dutch Nao Team",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-11",
@@ -310,7 +310,7 @@
       "unlistedRobot": true,
       "teamName": "RedBackBots",
       "autonomy": "autonomous",
-      "notes": "Organization: RMIT University, Melbourne, Australia.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Organization: RMIT University, Melbourne, Australia.\nStandard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-soccer-12",
@@ -334,7 +334,7 @@
       "unlistedRobot": true,
       "teamName": "rUNSWift",
       "autonomy": "autonomous",
-      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots). Aldebaran (NAO) has no Company.id in the Atlas snapshot."
+      "notes": "Standard platform: NAO by Aldebaran (all SPL teams use identical robots)."
     },
     {
       "id": "robocup-spl-2025-technical-challenge-1",
